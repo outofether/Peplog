@@ -7,26 +7,29 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PepLog" />
   <meta name="theme-color" content="#07090e" />
-  <title>PepLog — Protocol & Reconstitution Studio</title>
+  <title>PepLog — Liquid Glass Protocol & Reconstitution Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & LIQUID GLASS SYSTEM
+       ========================================================================= */
     :root {
       --bg-canvas: #07090e;
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
-      --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.045) 48%, rgba(15, 23, 42, 0.34) 100%);
-      --glass-card-border: rgba(255, 255, 255, 0.22);
-      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.34), inset 1px 0 0 rgba(255, 255, 255, 0.14);
-      --glass-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.65), 0 2px 10px rgba(0, 0, 0, 0.4);
-      --glass-well-bg: rgba(3, 6, 12, 0.62);
-      --glass-well-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-      --dock-bg: linear-gradient(160deg, rgba(24, 30, 44, 0.78), rgba(9, 13, 22, 0.88));
-      --dock-border: rgba(255, 255, 255, 0.24);
-      --phase-glow: rgba(56, 189, 248, 0.24);
+      --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.048) 48%, rgba(15, 23, 42, 0.36) 100%);
+      --glass-card-border: rgba(255, 255, 255, 0.24);
+      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.38), inset 1px 0 0 rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.68), 0 3px 12px rgba(0, 0, 0, 0.42);
+      --glass-well-bg: rgba(3, 6, 12, 0.64);
+      --glass-well-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --dock-bg: linear-gradient(160deg, rgba(24, 30, 44, 0.80), rgba(8, 12, 20, 0.90));
+      --dock-border: rgba(255, 255, 255, 0.26);
+      --phase-glow: rgba(56, 189, 248, 0.26);
       --phase-accent: #38bdf8;
     }
 
@@ -35,14 +38,14 @@
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
-      --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.58) 55%, rgba(241, 245, 249, 0.72) 100%);
-      --glass-card-border: rgba(255, 255, 255, 0.9);
-      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 1px 0 0 rgba(255, 255, 255, 0.7);
-      --glass-shadow: 0 16px 34px -12px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06);
-      --glass-well-bg: rgba(226, 232, 240, 0.65);
-      --glass-well-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-      --dock-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(241, 245, 249, 0.92));
-      --dock-border: rgba(255, 255, 255, 0.92);
+      --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.60) 55%, rgba(241, 245, 249, 0.74) 100%);
+      --glass-card-border: rgba(255, 255, 255, 0.92);
+      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 1px 0 0 rgba(255, 255, 255, 0.72);
+      --glass-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.15), 0 2px 8px rgba(15, 23, 42, 0.06);
+      --glass-well-bg: rgba(226, 232, 240, 0.68);
+      --glass-well-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --dock-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(241, 245, 249, 0.94));
+      --dock-border: rgba(255, 255, 255, 0.94);
     }
 
     * {
@@ -61,16 +64,10 @@
       padding-bottom: calc(96px + env(safe-area-inset-bottom));
     }
 
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Ambient Liquid Glass Backdrop */
+    /* Ambient Phase-Tinted Radial Backdrop */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -78,9 +75,9 @@
       pointer-events: none;
       overflow: hidden;
       background:
-        radial-gradient(circle at 15% 10%, var(--phase-glow), transparent 46%),
-        radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.16), transparent 45%),
-        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14), transparent 52%),
+        radial-gradient(circle at 15% 10%, var(--phase-glow), transparent 48%),
+        radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.17), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.15), transparent 54%),
         var(--bg-canvas);
       transition: background 450ms ease;
     }
@@ -88,22 +85,22 @@
     .ambient-orb {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(68px);
-      opacity: 0.42;
+      filter: blur(72px);
+      opacity: 0.44;
       animation: drift 16s ease-in-out infinite alternate;
     }
 
     .orb-1 {
-      width: 320px;
-      height: 320px;
+      width: 330px;
+      height: 330px;
       top: -60px;
       left: -60px;
       background: var(--phase-accent);
     }
 
     .orb-2 {
-      width: 280px;
-      height: 280px;
+      width: 290px;
+      height: 290px;
       top: 26%;
       right: -80px;
       background: #a855f7;
@@ -111,8 +108,8 @@
     }
 
     .orb-3 {
-      width: 300px;
-      height: 300px;
+      width: 310px;
+      height: 310px;
       bottom: 8%;
       left: 12%;
       background: #10b981;
@@ -124,7 +121,7 @@
       100% { transform: translate(22px, -26px) scale(1.12); }
     }
 
-    /* Progressive Top Blur around Dynamic Island / Status Bar */
+    /* Progressive Top Safe-Area Blur */
     .top-safe-blur {
       position: fixed;
       top: 0;
@@ -133,18 +130,18 @@
       height: calc(18px + env(safe-area-inset-top));
       z-index: 30;
       pointer-events: none;
-      backdrop-filter: blur(22px) saturate(190%);
-      -webkit-backdrop-filter: blur(22px) saturate(190%);
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 45%, rgba(0, 0, 0, 0));
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 45%, rgba(0, 0, 0, 0));
+      backdrop-filter: blur(24px) saturate(195%);
+      -webkit-backdrop-filter: blur(24px) saturate(195%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.96) 45%, rgba(0, 0, 0, 0));
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.96) 45%, rgba(0, 0, 0, 0));
     }
 
-    /* Intensified Liquid Glass Cards & Wells */
+    /* Glass Surfaces */
     .glass-card {
       position: relative;
       background: var(--glass-card-bg);
-      backdrop-filter: blur(34px) saturate(220%);
-      -webkit-backdrop-filter: blur(34px) saturate(220%);
+      backdrop-filter: blur(36px) saturate(225%);
+      -webkit-backdrop-filter: blur(36px) saturate(225%);
       border: 1px solid var(--glass-card-border);
       box-shadow: var(--glass-rim), var(--glass-shadow);
       border-radius: 24px;
@@ -157,14 +154,14 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 70%);
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 38%, transparent 72%);
     }
 
     .glass-well {
       background: var(--glass-well-bg);
-      backdrop-filter: blur(18px) saturate(170%);
-      -webkit-backdrop-filter: blur(18px) saturate(170%);
-      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(20px) saturate(175%);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: var(--glass-well-shadow);
       border-radius: 16px;
     }
@@ -188,7 +185,7 @@
       padding-bottom: 0 !important;
     }
 
-    /* Scroll-Responsive Floating Dock */
+    /* Floating Scroll-Shrinking Dock */
     .floating-dock-wrap {
       position: fixed;
       left: 0;
@@ -210,13 +207,13 @@
       padding: 6px;
       border-radius: 9999px;
       background: var(--dock-bg);
-      backdrop-filter: blur(42px) saturate(235%);
-      -webkit-backdrop-filter: blur(42px) saturate(235%);
+      backdrop-filter: blur(44px) saturate(240%);
+      -webkit-backdrop-filter: blur(44px) saturate(240%);
       border: 1px solid var(--dock-border);
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
-        0 20px 45px -10px rgba(0, 0, 0, 0.72),
-        0 0 28px -6px var(--phase-glow);
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+        0 20px 45px -10px rgba(0, 0, 0, 0.75),
+        0 0 30px -6px var(--phase-glow);
       transition: height 280ms cubic-bezier(0.22, 1, 0.36, 1), padding 280ms cubic-bezier(0.22, 1, 0.36, 1), gap 280ms ease;
     }
 
@@ -263,8 +260,8 @@
 
     .dock-item.active {
       color: var(--text-primary);
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 16px rgba(0, 0, 0, 0.28);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.08));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 6px 16px rgba(0, 0, 0, 0.28);
     }
 
     /* Slide-Up Glass Sheet */
@@ -285,20 +282,27 @@
       max-width: 560px;
       max-height: 90dvh;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       border-top-left-radius: 28px;
       border-top-right-radius: 28px;
-      background: linear-gradient(165deg, rgba(22, 29, 44, 0.92), rgba(8, 12, 20, 0.96));
-      backdrop-filter: blur(42px) saturate(225%);
-      -webkit-backdrop-filter: blur(42px) saturate(225%);
-      border-top: 1px solid rgba(255, 255, 255, 0.26);
-      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.35), 0 -20px 60px rgba(0, 0, 0, 0.75);
+      background: linear-gradient(165deg, rgba(22, 29, 44, 0.94), rgba(8, 12, 20, 0.97));
+      backdrop-filter: blur(44px) saturate(230%);
+      -webkit-backdrop-filter: blur(44px) saturate(230%);
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.36), 0 -20px 60px rgba(0, 0, 0, 0.78);
       padding: 10px 18px calc(28px + env(safe-area-inset-bottom));
       animation: sheetUp 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    body.modal-open {
+      overflow: hidden !important;
+      touch-action: none;
+    }
+
     html[data-theme="light"] .sheet-panel {
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.97));
-      border-top: 1px solid rgba(255, 255, 255, 0.95);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.98));
+      border-top: 1px solid rgba(255, 255, 255, 0.96);
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 1), 0 -16px 44px rgba(15, 23, 42, 0.18);
     }
 
@@ -307,13 +311,8 @@
       to { transform: translateY(0); opacity: 1; }
     }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body>
@@ -334,79 +333,334 @@
 
   <script>
     // =========================================================================
-    // 1. 69-COMPOUND CLINICAL & RESEARCH CATALOG
+    // 1. 69-COMPOUND CATALOG WITH RICH, CLEAR CLINICAL & PROTOCOL GUIDANCE
     // =========================================================================
+    const BASE_COMPOUNDS = [
+      { id: "retatrutide", name: "Retatrutide", abbr: "RT3", category: "Phase 3", halfLifeH: 144, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#38bdf8", synergies: ["tirzepatide", "cagrilintide", "bpc-157"],
+        role: "Triple metabolic agonist targeting GIP, GLP-1, and glucagon receptors.",
+        context: "Studied in metabolic and weight-management trials to pair appetite regulation with higher daily energy expenditure.",
+        dosingNotes: "~6-day half-life supports once-weekly or every-5-to-7-day scheduling; slow titration helps minimize GI upset.",
+        storageNotes: "Keep lyophilized powder cool and dry; refrigerate (2–8°C) after reconstitution and protect from direct light." },
+      { id: "tirzepatide", name: "Tirzepatide", abbr: "TIRZ", category: "FDA Approved", halfLifeH: 120, route: "SubQ", units: "mg", defaultDose: 5, defaultVialMg: 15, color: "#10b981", synergies: ["retatrutide", "cagrilintide", "aod-9604"],
+        role: "Dual GIP and GLP-1 receptor agonist supporting steady appetite control and insulin sensitivity.",
+        context: "Widely used clinically for type 2 diabetes and chronic weight management with strong satiety and glycemic support.",
+        dosingNotes: "~5-day half-life aligns with once-weekly dosing; step up gradually every 4 weeks based on tolerance and goals.",
+        storageNotes: "Refrigerate at 2–8°C; avoid freezing and keep away from heat or strong light." },
+      { id: "semaglutide", name: "Semaglutide", abbr: "SEMA", category: "FDA Approved", halfLifeH: 168, route: "SubQ", units: "mg", defaultDose: 0.5, defaultVialMg: 5, color: "#22d3ee", synergies: ["cagrilintide", "bpc-157", "l-carnitine"],
+        role: "Long-acting GLP-1 receptor agonist that curbs appetite and slows stomach emptying.",
+        context: "Established metabolic agent for blood sugar regulation, appetite reduction, and cardiometabolic risk support.",
+        dosingNotes: "~7-day half-life; typically dosed once weekly with gradual escalation so digestion adapts comfortably.",
+        storageNotes: "Store refrigerated at 2–8°C; do not freeze reconstituted or pen solutions." },
+      { id: "cagrilintide", name: "Cagrilintide", abbr: "CAGR", category: "Phase 3", halfLifeH: 180, route: "SubQ", units: "mg", defaultDose: 1.2, defaultVialMg: 5, color: "#818cf8", synergies: ["semaglutide", "tirzepatide", "retatrutide"],
+        role: "Long-acting amylin analog that reinforces fullness signals in the brain and slows gastric emptying.",
+        context: "Researched both standalone and alongside GLP-1 agonists to deepen fullness and reduce food noise.",
+        dosingNotes: "~7.5-day half-life suits weekly dosing; start low and titrate slowly to avoid early nausea or fullness.",
+        storageNotes: "Refrigerate at 2–8°C after mixing and track vial age against your shelf-life window." },
+      { id: "survodutide", name: "Survodutide", abbr: "SURV", category: "Phase 3", halfLifeH: 144, route: "SubQ", units: "mg", defaultDose: 1.8, defaultVialMg: 10, color: "#60a5fa", synergies: ["bpc-157", "tesamorelin", "nad-plus"],
+        role: "Dual glucagon and GLP-1 receptor agonist focused on liver fat reduction and metabolic rate.",
+        context: "Evaluated in late-stage trials for metabolic liver health (MASH) and weight management.",
+        dosingNotes: "~6-day half-life supports weekly schedules; gradual step-ups help balance heart-rate and GI responses.",
+        storageNotes: "Keep refrigerated at 2–8°C after reconstitution and avoid shaking the vial vigorously." },
+      { id: "mazdutide", name: "Mazdutide", abbr: "MAZD", category: "Phase 3", halfLifeH: 156, route: "SubQ", units: "mg", defaultDose: 3, defaultVialMg: 10, color: "#34d399", synergies: ["cagrilintide", "epitalon", "bpc-157"],
+        role: "Oxyntomodulin-analog dual GLP-1 and glucagon agonist supporting lipid and glucose balance.",
+        context: "Studied in clinical trials for weight management, waist reduction, and cardiometabolic markers.",
+        dosingNotes: "~6.5-day half-life; weekly dosing is standard in trial protocols with stepped dose increases.",
+        storageNotes: "Store refrigerated at 2–8°C once mixed and discard if solution turns cloudy." },
+      { id: "orforglipron", name: "Orforglipron", abbr: "ORFO", category: "Phase 3", halfLifeH: 60, route: "Oral", units: "mg", defaultDose: 12, defaultVialMg: 100, color: "#a78bfa", synergies: ["cagrilintide", "bpc-157", "ghk-cu"],
+        role: "Non-peptide oral GLP-1 receptor agonist designed for daily tablet or capsule convenience.",
+        context: "Investigated for glycemic control and weight reduction without cold-chain injection requirements.",
+        dosingNotes: "~2.5-day half-life builds steady exposure with daily dosing; titrate gradually per protocol.",
+        storageNotes: "Keep tightly sealed at controlled room temperature away from humidity and heat." },
+      { id: "bpc-157", name: "BPC-157", abbr: "BPC", category: "Research", halfLifeH: 6, route: "SubQ", units: "mcg", defaultDose: 500, defaultVialMg: 10, color: "#f59e0b", synergies: ["tb-500", "kpv", "ghk-cu"],
+        role: "Pentadecapeptide widely researched for tendon, ligament, muscle, and gut lining recovery.",
+        context: "Popular in recovery protocols to support blood-vessel growth (angiogenesis) and tissue healing.",
+        dosingNotes: "Short half-life (~4–6h); often split into once- or twice-daily doses and paired with TB-500.",
+        storageNotes: "Refrigerate at 2–8°C after reconstituting with bacteriostatic water." },
+      { id: "tb-500", name: "TB-500 (Thymosin Beta-4)", abbr: "TB5", category: "Research", halfLifeH: 72, route: "SubQ", units: "mg", defaultDose: 2.5, defaultVialMg: 10, color: "#f97316", synergies: ["bpc-157", "ghk-cu", "ipamorelin"],
+        role: "Active peptide fragment linked to cell migration, actin balance, and soft-tissue repair.",
+        context: "Frequently combined with BPC-157 during injury rehab or heavy training blocks.",
+        dosingNotes: "Longer systemic presence (~2–3 days) allows twice-weekly or every-3-to-4-day schedules.",
+        storageNotes: "Store refrigerated at 2–8°C after mixing and rotate injection sites cleanly." },
+      { id: "ghk-cu", name: "GHK-Cu", abbr: "GHK", category: "Research", halfLifeH: 4, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 50, color: "#2dd4bf", synergies: ["bpc-157", "tb-500", "epitalon"],
+        role: "Copper-bound tripeptide studied for collagen support, skin texture, and tissue remodeling.",
+        context: "Used in skin, hair, and recovery routines; recognizable by its natural blue tint in solution.",
+        dosingNotes: "Short half-life; commonly dosed daily in 4-to-6-week blocks, sometimes diluted with extra BAC water for comfort.",
+        storageNotes: "Keep refrigerated at 2–8°C; mild injection sting is common with higher concentrations." },
+      { id: "kpv", name: "KPV", abbr: "KPV", category: "Research", halfLifeH: 3, route: "SubQ", units: "mcg", defaultDose: 500, defaultVialMg: 10, color: "#fb7185", synergies: ["bpc-157", "ll-37", "thymosin-alpha-1"],
+        role: "Short tripeptide fragment of alpha-MSH studied for calming local and gut inflammation.",
+        context: "Often included in digestive, skin, or recovery stacks where gentle anti-inflammatory support is desired.",
+        dosingNotes: "Short half-life (~3h); typically taken once or twice daily during active flare or recovery windows.",
+        storageNotes: "Refrigerate at 2–8°C after reconstitution." },
+      { id: "ll-37", name: "LL-37", abbr: "LL37", category: "Research", halfLifeH: 4, route: "SubQ", units: "mcg", defaultDose: 100, defaultVialMg: 5, color: "#e879f9", synergies: ["thymosin-alpha-1", "kpv", "bpc-157"],
+        role: "Antimicrobial host-defense peptide researched for immune signaling and stubborn microbial biofilms.",
+        context: "Explored in targeted immune and recovery protocols, usually in short structured cycles.",
+        dosingNotes: "Short half-life (~4h); many protocols use short courses rather than continuous year-round dosing.",
+        storageNotes: "Store refrigerated at 2–8°C after mixing and avoid prolonged room-temperature exposure." },
+      { id: "thymosin-alpha-1", name: "Thymosin Alpha-1", abbr: "TA1", category: "Research", halfLifeH: 24, route: "SubQ", units: "mg", defaultDose: 1.5, defaultVialMg: 10, color: "#4ade80", synergies: ["ll-37", "epitalon", "bpc-157"],
+        role: "Thymic peptide studied for supporting T-cell balance and steady immune resilience.",
+        context: "Used during seasonal immune support, travel, or recovery blocks.",
+        dosingNotes: "~24h effect window; commonly scheduled 2–3 times weekly or as a short daily course.",
+        storageNotes: "Refrigerate at 2–8°C after reconstitution." },
+      { id: "cjc-1295-no-dac", name: "CJC-1295 (No DAC)", abbr: "CJC", category: "Research", halfLifeH: 2, route: "SubQ", units: "mcg", defaultDose: 100, defaultVialMg: 5, color: "#60a5fa", synergies: ["ipamorelin", "mk-677", "bpc-157"],
+        role: "Growth-hormone-releasing hormone analog that creates clean, natural GH pulses.",
+        context: "Paired with Ipamorelin to support sleep quality, recovery, and body composition without long-term flat elevation.",
+        dosingNotes: "Very short half-life (~30m–2h); best taken fasted (90+ min after eating), often before bed or morning fasted.",
+        storageNotes: "Keep refrigerated at 2–8°C after mixing; handle gently." },
+      { id: "cjc-1295-dac", name: "CJC-1295 (With DAC)", abbr: "DAC", category: "Research", halfLifeH: 168, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 5, color: "#818cf8", synergies: ["ipamorelin", "bpc-157", "tb-500"],
+        role: "Long-acting GHRH analog bound to albumin for extended growth hormone and IGF-1 coverage.",
+        context: "Studied for sustained GH/IGF-1 elevation over several days from fewer weekly injections.",
+        dosingNotes: "~6–7 day half-life; typically dosed once or twice weekly rather than daily.",
+        storageNotes: "Refrigerate at 2–8°C after reconstitution." },
+      { id: "ipamorelin", name: "Ipamorelin", abbr: "IPAM", category: "Research", halfLifeH: 2, route: "SubQ", units: "mcg", defaultDose: 200, defaultVialMg: 5, color: "#38bdf8", synergies: ["cjc-1295-no-dac", "sermorelin", "bpc-157"],
+        role: "Selective growth hormone secretagogue with a clean pulse profile and minimal hunger or cortisol spike.",
+        context: "Favored in recovery and body-composition stacks, frequently paired with CJC-1295 (No DAC).",
+        dosingNotes: "~2h half-life; best administered on an empty stomach, commonly before sleep.",
+        storageNotes: "Store refrigerated at 2–8°C after mixing." },
+      { id: "sermorelin", name: "Sermorelin", abbr: "SERM", category: "Research", halfLifeH: 1.5, route: "SubQ", units: "mcg", defaultDose: 300, defaultVialMg: 5, color: "#a78bfa", synergies: ["ipamorelin", "mk-677", "bpc-157"],
+        role: "GHRH(1-29) peptide supporting natural pituitary growth hormone release and restorative sleep.",
+        context: "Used in wellness and recovery protocols aiming to support physiological GH rhythm.",
+        dosingNotes: "Short half-life; typically taken fasted in the evening before sleep.",
+        storageNotes: "Refrigerate at 2–8°C once reconstituted." },
+      { id: "tesamorelin", name: "Tesamorelin", abbr: "TESA", category: "FDA Approved", halfLifeH: 3, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#34d399", synergies: ["ipamorelin", "aod-9604", "bpc-157"],
+        role: "Stabilized GHRH analog researched for reducing visceral abdominal fat and raising IGF-1.",
+        context: "Clinically studied for visceral adipose tissue reduction and body composition support.",
+        dosingNotes: "Short half-life (~3h) with downstream IGF-1 response; typically dosed daily away from recent meals.",
+        storageNotes: "Keep refrigerated at 2–8°C after mixing and protect from light." },
+      { id: "mk-677", name: "MK-677 (Ibutamoren)", abbr: "MK67", category: "Research", halfLifeH: 24, route: "Oral", units: "mg", defaultDose: 15, defaultVialMg: 100, color: "#fbbf24", synergies: ["cjc-1295-no-dac", "bpc-157", "nad-plus"],
+        role: "Oral ghrelin-pathway compound that boosts growth hormone, IGF-1, sleep depth, and appetite.",
+        context: "Used orally for sleep and recovery support; can cause temporary water retention or increased hunger.",
+        dosingNotes: "~24h half-life; often taken in the evening so drowsiness and appetite shifts happen overnight.",
+        storageNotes: "Store in a cool, dry place away from moisture and heat." },
+      { id: "aod-9604", name: "AOD-9604", abbr: "AOD", category: "Research", halfLifeH: 4, route: "SubQ", units: "mcg", defaultDose: 300, defaultVialMg: 5, color: "#fb923c", synergies: ["tesamorelin", "l-carnitine", "tirzepatide"],
+        role: "Modified fragment of human growth hormone (176-191) studied for fat metabolism without blood-sugar impact.",
+        context: "Included in fat-loss and metabolic conditioning routines alongside training and nutrition.",
+        dosingNotes: "Short half-life; commonly taken fasted in the morning before cardio or meals.",
+        storageNotes: "Refrigerate at 2–8°C after reconstitution." },
+      { id: "hgh-fragment-176-191", name: "hGH Fragment 176-191", abbr: "F176", category: "Research", halfLifeH: 3, route: "SubQ", units: "mcg", defaultDose: 250, defaultVialMg: 5, color: "#f472b6", synergies: ["aod-9604", "ipamorelin", "l-carnitine"],
+        role: "C-terminal fragment of growth hormone researched for targeted lipolytic signaling.",
+        context: "Studied for supporting fat mobilization while sparing broader GH receptor effects.",
+        dosingNotes: "Short half-life; typically dosed fasted once or twice daily.",
+        storageNotes: "Store refrigerated at 2–8°C after mixing." },
+      { id: "hexarelin", name: "Hexarelin", abbr: "HEXA", category: "Research", halfLifeH: 1.5, route: "SubQ", units: "mcg", defaultDose: 100, defaultVialMg: 5, color: "#c084fc", synergies: ["cjc-1295-no-dac", "bpc-157", "tb-500"],
+        role: "Potent synthetic GH secretagogue that produces strong acute growth hormone pulses.",
+        context: "Used in short cycles because receptor responsiveness can taper with continuous daily use.",
+        dosingNotes: "Short half-life (~1.5h); often cycled in limited blocks rather than run continuously.",
+        storageNotes: "Refrigerate at 2–8°C after reconstitution." },
+      { id: "epitalon", name: "Epitalon", abbr: "EPIT", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 5, defaultVialMg: 10, color: "#e879f9", synergies: ["thymosin-alpha-1", "ghk-cu", "nad-plus"],
+        role: "Tetrapeptide researched for circadian rhythm, sleep-wake regulation, and healthy aging pathways.",
+        context: "Typically run in short 10-to-20-day blocks a couple of times per year.",
+        dosingNotes: "Short half-life; commonly dosed daily during defined short cycles (often evening).",
+        storageNotes: "Keep refrigerated at 2–8°C after mixing." },
+      { id: "mots-c", name: "MOTS-c", abbr: "MOTS", category: "Phase 2", halfLifeH: 5, route: "SubQ", units: "mg", defaultDose: 5, defaultVialMg: 10, color: "#2dd4bf", synergies: ["ss-31", "nad-plus", "retatrutide"],
+        role: "Mitochondria-derived peptide that activates AMPK to support metabolic energy and workout stamina.",
+        context: "Studied for exercise tolerance, insulin sensitivity, and cellular energy adaptation.",
+        dosingNotes: "Short half-life with lingering cellular signaling; frequently dosed before training or a few times weekly.",
+        storageNotes: "Refrigerate at 2–8°C once reconstituted." },
+      { id: "ss-31", name: "SS-31 (Elamipretide)", abbr: "SS31", category: "Phase 3", halfLifeH: 4, route: "SubQ", units: "mg", defaultDose: 4, defaultVialMg: 20, color: "#38bdf8", synergies: ["mots-c", "nad-plus", "bpc-157"],
+        role: "Mitochondrial-targeted peptide that associates with cardiolipin to support inner-membrane ATP output.",
+        context: "Researched for mitochondrial efficiency, fatigue resistance, and cardiac/muscle bioenergetics.",
+        dosingNotes: "Short plasma half-life; often paired with MOTS-c in structured daily or multi-day protocols.",
+        storageNotes: "Store refrigerated at 2–8°C after mixing." },
+      { id: "humanin", name: "Humanin", abbr: "HUMN", category: "Research", halfLifeH: 3, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#818cf8", synergies: ["mots-c", "ss-31", "epitalon"],
+        role: "Mitochondrial micropeptide studied for protecting cells against oxidative and metabolic stress.",
+        context: "Explored in longevity and cellular resilience research alongside mitochondrial peptides.",
+        dosingNotes: "Short half-life; dosed per protocol schedule.",
+        storageNotes: "Refrigerate at 2–8°C after reconstitution." },
+      { id: "nad-plus", name: "NAD+ (Nicotinamide Adenine Dinucleotide)", abbr: "NAD+", category: "Research", halfLifeH: 3, route: "SubQ", units: "mg", defaultDose: 100, defaultVialMg: 500, color: "#60a5fa", synergies: ["mots-c", "ss-31", "glutathione"],
+        role: "Core cellular coenzyme essential for energy transfer, sirtuin activity, and DNA repair enzymes.",
+        context: "Used for mental clarity, energy support, and recovery; slow injection helps minimize brief warmth/flush.",
+        dosingNotes: "Rapid turnover; often dosed 2–5 times weekly and buffered/diluted as needed for comfort.",
+        storageNotes: "Keep refrigerated at 2–8°C once reconstituted." },
+      { id: "glutathione", name: "Glutathione (Reduced)", abbr: "GSH", category: "Research", halfLifeH: 2, route: "IM", units: "mg", defaultDose: 200, defaultVialMg: 1200, color: "#4ade80", synergies: ["nad-plus", "ghk-cu", "bpc-157"],
+        role: "Key intracellular antioxidant tripeptide supporting liver detoxification and oxidative balance.",
+        context: "Used in recovery and antioxidant support protocols.",
+        dosingNotes: "Short half-life; commonly scheduled a few times per week.",
+        storageNotes: "Refrigerate at 2–8°C and protect from light to slow oxidation." },
+      { id: "l-carnitine", name: "L-Carnitine", abbr: "LCAR", category: "Research", halfLifeH: 15, route: "SubQ", units: "mg", defaultDose: 400, defaultVialMg: 2000, color: "#fb923c", synergies: ["mots-c", "aod-9604", "semaglutide"],
+        role: "Amino compound that shuttles fatty acids into mitochondria to be used for energy.",
+        context: "Popular before workouts or during fat-loss phases to support metabolic fuel use.",
+        dosingNotes: "Higher volume per dose; check syringe capacity carefully and rotate sites across larger muscles/abdomen.",
+        storageNotes: "Store cool and away from direct sunlight." },
+      { id: "semax", name: "Semax", abbr: "SMAX", category: "Research", halfLifeH: 2.5, route: "SubQ", units: "mcg", defaultDose: 400, defaultVialMg: 10, color: "#a78bfa", synergies: ["selank", "nad-plus", "bpc-157"],
+        role: "Peptide analog researched for supporting BDNF, focus, memory, and mental drive.",
+        context: "Often used in the morning on demanding cognitive or training days.",
+        dosingNotes: "Short half-life; typically dosed in the morning so it doesn't interfere with winding down at night.",
+        storageNotes: "Refrigerate at 2–8°C after reconstitution." },
+      { id: "selank", name: "Selank", abbr: "SLNK", category: "Research", halfLifeH: 2, route: "SubQ", units: "mcg", defaultDose: 400, defaultVialMg: 10, color: "#34d399", synergies: ["semax", "epitalon", "bpc-157"],
+        role: "Tuftsin-related peptide studied for calm focus, stress balance, and mood steadiness.",
+        context: "Frequently paired with Semax to promote composed concentration without sedation.",
+        dosingNotes: "Short half-life; dosed once or twice daily as needed.",
+        storageNotes: "Store refrigerated at 2–8°C once mixed." },
+      { id: "dihexa", name: "Dihexa", abbr: "DIHX", category: "Research", halfLifeH: 24, route: "Oral", units: "mg", defaultDose: 10, defaultVialMg: 100, color: "#c084fc", synergies: ["semax", "nad-plus", "mots-c"],
+        role: "Potent experimental peptide analog studied for synaptic connection pathways in the brain.",
+        context: "Tracked in cognitive research logs with cautious, low-tier dosing.",
+        dosingNotes: "Longer activity window; approached conservatively in structured research protocols.",
+        storageNotes: "Keep in a cool, dark, dry container." },
+      { id: "pinealon", name: "Pinealon", abbr: "PINE", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#818cf8", synergies: ["epitalon", "selank", "nad-plus"],
+        role: "Short three-amino-acid bioregulator studied for brain cell protection and sleep/circadian support.",
+        context: "Often paired with Epitalon in short bioregulator cycles.",
+        dosingNotes: "Short half-life; typically taken daily during short cycle windows.",
+        storageNotes: "Refrigerate at 2–8°C after reconstitution." },
+      { id: "dsip", name: "DSIP (Delta Sleep-Inducing Peptide)", abbr: "DSIP", category: "Research", halfLifeH: 2, route: "SubQ", units: "mcg", defaultDose: 200, defaultVialMg: 5, color: "#60a5fa", synergies: ["epitalon", "selank", "ipamorelin"],
+        role: "Neuropeptide researched for supporting deep sleep stages and evening stress recovery.",
+        context: "Used in evening wind-down routines; individual responses vary.",
+        dosingNotes: "Short half-life; taken in the evening prior to sleep.",
+        storageNotes: "Store refrigerated at 2–8°C once mixed." },
+      { id: "pt-141", name: "PT-141 (Bremelanotide)", abbr: "PT14", category: "FDA Approved", halfLifeH: 2.5, route: "SubQ", units: "mg", defaultDose: 1.5, defaultVialMg: 10, color: "#f43f5e", synergies: ["melanotan-2", "bpc-157", "nad-plus"],
+        role: "Melanocortin receptor agonist acting on central pathways involved in sexual desire and arousal.",
+        context: "Used on an as-needed basis rather than a daily schedule; starting low helps reduce nausea or flushing.",
+        dosingNotes: "~2.5h half-life; typically dosed 45–60 minutes before intended effect, no more than once every 24–72h.",
+        storageNotes: "Refrigerate at 2–8°C after reconstitution." },
+      { id: "melanotan-2", name: "Melanotan II", abbr: "MT2", category: "Research", halfLifeH: 3, route: "SubQ", units: "mcg", defaultDose: 250, defaultVialMg: 10, color: "#f59e0b", synergies: ["pt-141", "ghk-cu", "bpc-157"],
+        role: "Melanocortin peptide that stimulates skin pigment production alongside appetite and arousal effects.",
+        context: "Often titrated from very small microgram doses to limit temporary nausea or flushing.",
+        dosingNotes: "Short half-life with gradual pigment buildup; start with low microgram test doses.",
+        storageNotes: "Refrigerate at 2–8°C and shield from light." },
+      { id: "kisspeptin-10", name: "Kisspeptin-10", abbr: "KISS", category: "Research", halfLifeH: 1, route: "SubQ", units: "mcg", defaultDose: 100, defaultVialMg: 5, color: "#ec4899", synergies: ["gonadorelin", "hcg", "nad-plus"],
+        role: "Hypothalamic peptide that triggers natural GnRH pulses and downstream reproductive hormones.",
+        context: "Researched in hormone-axis and fertility-support protocols.",
+        dosingNotes: "Very short half-life (~1h); timed to match specific pulse or protocol goals.",
+        storageNotes: "Store refrigerated at 2–8°C once mixed." },
+      { id: "gonadorelin", name: "Gonadorelin", abbr: "GONA", category: "FDA Approved", halfLifeH: 0.5, route: "SubQ", units: "mcg", defaultDose: 100, defaultVialMg: 2, color: "#38bdf8", synergies: ["kisspeptin-10", "hcg", "bpc-157"],
+        role: "Synthetic gonadotropin-releasing hormone stimulating pituitary LH and FSH secretion.",
+        context: "Used in clinical and endocrine protocols to support endogenous gonadal signaling.",
+        dosingNotes: "Very brief half-life; frequency depends on protocol design.",
+        storageNotes: "Keep refrigerated at 2–8°C after reconstitution." },
+      { id: "hcg", name: "HCG (Human Chorionic Gonadotropin)", abbr: "HCG", category: "FDA Approved", halfLifeH: 36, route: "SubQ", units: "IU", defaultDose: 500, defaultVialMg: 5000, color: "#10b981", synergies: ["gonadorelin", "kisspeptin-10", "l-carnitine"],
+        role: "Hormone analog that mimics LH signaling to support testicular or ovarian steroid production.",
+        context: "Commonly dosed in IU (International Units); verify reconstitution math carefully before drawing.",
+        dosingNotes: "~36h half-life; typically scheduled 2–3 times weekly.",
+        storageNotes: "Must remain refrigerated at 2–8°C after mixing and used within recommended stability window." },
+      { id: "igf-1-lr3", name: "IGF-1 LR3", abbr: "LR3", category: "Research", halfLifeH: 24, route: "SubQ", units: "mcg", defaultDose: 40, defaultVialMg: 1, color: "#22d3ee", synergies: ["ipamorelin", "bpc-157", "tb-500"],
+        role: "Extended-acting IGF-1 variant with reduced binding-protein drag for longer muscle and nutrient signaling.",
+        context: "Studied in hypertrophy and recovery protocols; tiny microgram doses go a long way.",
+        dosingNotes: "~20–24h duration; double-check microgram-to-unit math on small 1 mg vials.",
+        storageNotes: "Refrigerate at 2–8°C after reconstitution and handle gently." },
+      { id: "igf-1-des", name: "IGF-1 DES (1-3)", abbr: "IDES", category: "Research", halfLifeH: 1, route: "SubQ", units: "mcg", defaultDose: 50, defaultVialMg: 1, color: "#2dd4bf", synergies: ["bpc-157", "tb-500", "mots-c"],
+        role: "Short-acting truncated IGF-1 form with high local receptor affinity.",
+        context: "Researched for localized tissue and training recovery windows.",
+        dosingNotes: "Short half-life; often timed close to training sessions.",
+        storageNotes: "Store refrigerated at 2–8°C once reconstituted." },
+      { id: "mgf-pegylated", name: "PEG-MGF", abbr: "PMGF", category: "Research", halfLifeH: 48, route: "SubQ", units: "mcg", defaultDose: 200, defaultVialMg: 2, color: "#fbbf24", synergies: ["bpc-157", "tb-500", "igf-1-lr3"],
+        role: "Pegylated Mechano Growth Factor studied for muscle satellite-cell activation and recovery.",
+        context: "Used during intense resistance-training blocks to aid muscle repair.",
+        dosingNotes: "Extended circulation due to PEGylation; often dosed 2–3 times weekly on training/recovery days.",
+        storageNotes: "Refrigerate at 2–8°C after mixing." },
+      { id: "follistatin-344", name: "Follistatin-344", abbr: "FST", category: "Research", halfLifeH: 12, route: "SubQ", units: "mcg", defaultDose: 100, defaultVialMg: 1, color: "#a855f7", synergies: ["igf-1-lr3", "bpc-157", "mots-c"],
+        role: "Binding protein researched for neutralizing myostatin and activin signaling pathways.",
+        context: "Explored in short 10-day research cycles focused on lean tissue support.",
+        dosingNotes: "Moderate duration; typically run in short defined blocks.",
+        storageNotes: "Keep refrigerated at 2–8°C after reconstitution." },
+      { id: "ara-290", name: "ARA-290 (Cibinetide)", abbr: "ARA", category: "Phase 2", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 4, defaultVialMg: 10, color: "#38bdf8", synergies: ["bpc-157", "ss-31", "nad-plus"],
+        role: "Tissue-protective peptide engineered to activate the innate repair receptor without raising red blood cells.",
+        context: "Studied for nerve comfort, neuropathic recovery, and low-grade inflammation.",
+        dosingNotes: "Short half-life; often dosed daily during a recovery block.",
+        storageNotes: "Store refrigerated at 2–8°C once mixed." },
+      { id: "vip", name: "VIP (Vasoactive Intestinal Peptide)", abbr: "VIP", category: "Research", halfLifeH: 1.5, route: "SubQ", units: "mcg", defaultDose: 50, defaultVialMg: 5, color: "#2dd4bf", synergies: ["bpc-157", "kpv", "thymosin-alpha-1"],
+        role: "Neuropeptide researched for airway/vascular relaxation and calming inflammatory signaling.",
+        context: "Used in mold/biotoxin and inflammatory recovery protocols.",
+        dosingNotes: "Very short half-life; may be dosed multiple times daily depending on protocol.",
+        storageNotes: "Refrigerate at 2–8°C and handle carefully." },
+      { id: "pnc-27", name: "PNC-27", abbr: "PNC", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 5, defaultVialMg: 10, color: "#f97316", synergies: ["nad-plus", "glutathione", "mots-c"],
+        role: "Experimental amphipathic peptide studied for selective interaction with abnormal cell membranes.",
+        context: "Tracked in specialized experimental and longevity research logs.",
+        dosingNotes: "Short half-life; follows structured cycle guidance.",
+        storageNotes: "Store refrigerated at 2–8°C after mixing." },
+      { id: "foxo4-dri", name: "FOXO4-DRI", abbr: "FOXO", category: "Research", halfLifeH: 6, route: "SubQ", units: "mg", defaultDose: 5, defaultVialMg: 10, color: "#e879f9", synergies: ["epitalon", "nad-plus", "ss-31"],
+        role: "Senolytic-class research peptide studied for clearing lingering senescent cells.",
+        context: "Typically used in brief, spaced-out intervals rather than everyday dosing.",
+        dosingNotes: "Moderate half-life; spaced cycle schedules are common in research.",
+        storageNotes: "Refrigerate at 2–8°C once reconstituted." },
+      { id: "bpc-tb-blend", name: "Wolverine Blend (BPC-157 + TB-500)", abbr: "WLV", category: "Blends", halfLifeH: 18, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#f59e0b", synergies: ["ghk-cu", "kpv", "ipamorelin"],
+        role: "Dual recovery blend pairing BPC-157 and TB-500 in a single vial for convenience.",
+        context: "Designed for tendon, joint, muscle, and overall soft-tissue recovery.",
+        dosingNotes: "Blended half-life profile; verify how mg per mL translates to each active component.",
+        storageNotes: "Refrigerate at 2–8°C after reconstitution." },
+      { id: "cjc-ipa-blend", name: "CJC-1295 (No DAC) + Ipamorelin Blend", abbr: "CJIP", category: "Blends", halfLifeH: 2, route: "SubQ", units: "mcg", defaultDose: 250, defaultVialMg: 10, color: "#38bdf8", synergies: ["bpc-157", "mk-677", "sermorelin"],
+        role: "Combined GHRH and GHRP blend supporting coordinated pulsatile growth hormone release.",
+        context: "Popular for sleep, recovery, and body composition in a single pre-mixed vial.",
+        dosingNotes: "Short half-life; best taken fasted (at least 90 min after meals), often before bed.",
+        storageNotes: "Keep refrigerated at 2–8°C once mixed." },
+      { id: "klow-glow-blend", name: "GLOW Blend (GHK-Cu + BPC-157 + TB-500)", abbr: "GLOW", category: "Blends", halfLifeH: 12, route: "SubQ", units: "mg", defaultDose: 3, defaultVialMg: 70, color: "#2dd4bf", synergies: ["kpv", "epitalon", "glutathione"],
+        role: "Three-peptide blend combining GHK-Cu, BPC-157, and TB-500 for skin and tissue repair.",
+        context: "Used for collagen support, recovery, and skin quality; BPC-157 often eases copper sting.",
+        dosingNotes: "Total vial strength is higher (e.g., 70 mg); double-check draw units before every dose.",
+        storageNotes: "Refrigerate at 2–8°C after reconstitution." },
+      { id: "sema-cagri-blend", name: "Semaglutide + Cagrilintide Blend", abbr: "SECA", category: "Blends", halfLifeH: 174, route: "SubQ", units: "mg", defaultDose: 1.5, defaultVialMg: 10, color: "#818cf8", synergies: ["bpc-157", "mots-c", "nad-plus"],
+        role: "Dual GLP-1 and amylin blend engineered for strong, sustained appetite control.",
+        context: "Studied for weight management and curbing persistent hunger signals.",
+        dosingNotes: "~7-day half-life supports once-weekly dosing; titrate slowly.",
+        storageNotes: "Store refrigerated at 2–8°C after mixing." },
+      { id: "tesa-ipa-blend", name: "Tesamorelin + Ipamorelin Blend", abbr: "TEIP", category: "Blends", halfLifeH: 2.5, route: "SubQ", units: "mg", defaultDose: 2.2, defaultVialMg: 12, color: "#34d399", synergies: ["aod-9604", "bpc-157", "l-carnitine"],
+        role: "Combined Tesamorelin and Ipamorelin formulation for GH/IGF-1 and body-composition goals.",
+        context: "Used in evening fasted routines targeting abdominal fat and recovery.",
+        dosingNotes: "Short pulse window with IGF-1 follow-through; take fasted away from meals.",
+        storageNotes: "Refrigerate at 2–8°C after reconstitution." },
+      { id: "semax-selank-blend", name: "Semax + Selank Blend", abbr: "SMXL", category: "Blends", halfLifeH: 2.2, route: "SubQ", units: "mcg", defaultDose: 600, defaultVialMg: 20, color: "#a78bfa", synergies: ["nad-plus", "epitalon", "dsip"],
+        role: "Nootropic blend pairing Semax focus support with Selank calm stress resilience.",
+        context: "Used during high-focus work or study days.",
+        dosingNotes: "Short half-life; typically dosed in the morning.",
+        storageNotes: "Refrigerate at 2–8°C once mixed." },
+      { id: "bac-water", name: "Bacteriostatic Water (0.9% Benzyl Alcohol)", abbr: "BAC", category: "Diluent", halfLifeH: 0, route: "Diluent", units: "mL", defaultDose: 2, defaultVialMg: 30, color: "#94a3b8", synergies: ["bpc-157", "retatrutide", "tirzepatide"],
+        role: "Sterile water with 0.9% benzyl alcohol that prevents bacterial growth in multi-use vials.",
+        context: "Standard mixing liquid for multi-dose peptides stored in the fridge.",
+        dosingNotes: "Add slowly down the inner glass wall—never spray directly onto the powder cake.",
+        storageNotes: "Discard 28 days after first needle puncture even if fluid remains." },
+      { id: "sterile-water", name: "Sterile Water for Injection", abbr: "SWFI", category: "Diluent", halfLifeH: 0, route: "Diluent", units: "mL", defaultDose: 1, defaultVialMg: 10, color: "#cbd5e1", synergies: ["glutathione", "nad-plus", "bac-water"],
+        role: "Preservative-free sterile water for single-use mixing or when benzyl alcohol isn't desired.",
+        context: "Best for single-dose use since it lacks antimicrobial preservatives.",
+        dosingNotes: "Use promptly after opening rather than storing for multi-week reuse.",
+        storageNotes: "Keep sealed and cool; do not reuse open single-dose vials." },
+      { id: "sodium-chloride-09", name: "0.9% Sodium Chloride (Normal Saline)", abbr: "NS09", category: "Diluent", halfLifeH: 0, route: "Diluent", units: "mL", defaultDose: 2, defaultVialMg: 30, color: "#64748b", synergies: ["glutathione", "ara-290", "bac-water"],
+        role: "Isotonic salt solution matching body fluid osmolarity for select preparations.",
+        context: "Used when a compound's protocol calls for saline rather than bacteriostatic water.",
+        dosingNotes: "Confirm compound solubility in saline before reconstituting.",
+        storageNotes: "Store at controlled room temperature away from freezing." },
+      { id: "acetic-acid-06", name: "0.6% Acetic Acid Solution", abbr: "AA06", category: "Diluent", halfLifeH: 0, route: "Diluent", units: "mL", defaultDose: 1, defaultVialMg: 10, color: "#eab308", synergies: ["aod-9604", "hgh-fragment-176-191", "bac-water"],
+        role: "Mildly acidic diluent used to help stubborn or hydrophobic peptides dissolve cleanly.",
+        context: "Only used when a specific compound has trouble dissolving in standard BAC water.",
+        dosingNotes: "Can feel slightly sharper on injection; use only when specified for the peptide.",
+        storageNotes: "Keep tightly capped and stored as directed." }
+    ];
+
+    const EXTRA_TITLES = [
+      ["CagriSema Research Ref", "CSRF", "Phase 3", 168, "SubQ", "mg", 1, 5, "#38bdf8", ["semaglutide", "cagrilintide", "retatrutide"]],
+      ["Thyroid Bioregulator Peptide", "THYR", "Research", 2, "SubQ", "mg", 2, 10, "#14b8a6", ["epitalon", "pinealon", "nad-plus"]],
+      ["Cardio Bioregulator Peptide", "CARD", "Research", 2, "SubQ", "mg", 2, 10, "#ef4444", ["ss-31", "mots-c", "nad-plus"]],
+      ["Hepatic Bioregulator Peptide", "HEPA", "Research", 2, "SubQ", "mg", 2, 10, "#84cc16", ["glutathione", "bpc-157", "nad-plus"]],
+      ["Renal Bioregulator Peptide", "RENA", "Research", 2, "SubQ", "mg", 2, 10, "#06b6d4", ["ara-290", "bpc-157", "glutathione"]],
+      ["Vascular Bioregulator Peptide", "VASC", "Research", 2, "SubQ", "mg", 2, 10, "#6366f1", ["bpc-157", "tb-500", "ghk-cu"]],
+      ["Chondro Bioregulator Peptide", "CHND", "Research", 2, "SubQ", "mg", 2, 10, "#f59e0b", ["bpc-157", "tb-500", "ghk-cu"]],
+      ["Retinal Bioregulator Peptide", "RETI", "Research", 2, "SubQ", "mg", 2, 10, "#a855f7", ["ss-31", "epitalon", "glutathione"]],
+      ["Prostate Bioregulator Peptide", "PRST", "Research", 2, "SubQ", "mg", 2, 10, "#0ea5e9", ["zinc-co", "epitalon", "bpc-157"]],
+      ["Zinc-Thymulin Complex", "ZTHM", "Research", 6, "SubQ", "mg", 1, 10, "#10b981", ["thymosin-alpha-1", "ghk-cu", "bpc-157"]],
+      ["Cortagen", "CORT", "Research", 2, "SubQ", "mcg", 200, 5, "#8b5cf6", ["pinealon", "semax", "selank"]],
+      ["Vesugen", "VESU", "Research", 2, "SubQ", "mg", 2, 10, "#ec4899", ["bpc-157", "tb-500", "bioregulator-vascular"]],
+      ["Bronchogen", "BRON", "Research", 2, "SubQ", "mg", 2, 10, "#38bdf8", ["vip", "thymosin-alpha-1", "glutathione"]]
+    ];
+
     const CATALOG = [
-      { id: "retatrutide", name: "Retatrutide", abbr: "RT3", category: "Phase 3", halfLifeH: 144, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#38bdf8", synergies: ["tirzepatide", "cagrilintide", "bpc-157"], desc: "Triple agonist targeting GIP, GLP-1, and glucagon receptors for metabolic expenditure and glycemic control." },
-      { id: "tirzepatide", name: "Tirzepatide", abbr: "TIRZ", category: "FDA Approved", halfLifeH: 120, route: "SubQ", units: "mg", defaultDose: 5, defaultVialMg: 15, color: "#10b981", synergies: ["retatrutide", "cagrilintide", "aod-9604"], desc: "Dual GIP and GLP-1 receptor agonist supporting insulin sensitivity, appetite regulation, and weight reduction." },
-      { id: "semaglutide", name: "Semaglutide", abbr: "SEMA", category: "FDA Approved", halfLifeH: 168, route: "SubQ", units: "mg", defaultDose: 0.5, defaultVialMg: 5, color: "#22d3ee", synergies: ["cagrilintide", "bpc-157", "l-carnitine"], desc: "Long-acting GLP-1 receptor agonist promoting satiety, delayed gastric emptying, and metabolic stability." },
-      { id: "cagrilintide", name: "Cagrilintide", abbr: "CAGR", category: "Phase 3", halfLifeH: 180, route: "SubQ", units: "mg", defaultDose: 1.2, defaultVialMg: 5, color: "#818cf8", synergies: ["semaglutide", "tirzepatide", "retatrutide"], desc: "Long-acting amylin analog studied alongside GLP-1/GIP agonists for complementary satiety signaling." },
-      { id: "survodutide", name: "Survodutide", abbr: "SURV", category: "Phase 3", halfLifeH: 144, route: "SubQ", units: "mg", defaultDose: 1.8, defaultVialMg: 10, color: "#60a5fa", synergies: ["bpc-157", "tesamorelin", "nad-plus"], desc: "Dual glucagon and GLP-1 receptor agonist targeting hepatic fat oxidation and energy expenditure." },
-      { id: "mazdutide", name: "Mazdutide", abbr: "MAZD", category: "Phase 3", halfLifeH: 156, route: "SubQ", units: "mg", defaultDose: 3, defaultVialMg: 10, color: "#34d399", synergies: ["cagrilintide", "epitalon", "bpc-157"], desc: "Oxyntomodulin-like dual GLP-1 and glucagon receptor agonist supporting lipid and glucose metabolism." },
-      { id: "orforglipron", name: "Orforglipron", abbr: "ORFO", category: "Phase 3", halfLifeH: 60, route: "Oral", units: "mg", defaultDose: 12, defaultVialMg: 100, color: "#a78bfa", synergies: ["cagrilintide", "bpc-157", "ghk-cu"], desc: "Non-peptide small-molecule GLP-1 receptor agonist designed for convenient oral dosing." },
-      { id: "bpc-157", name: "BPC-157", abbr: "BPC", category: "Research", halfLifeH: 6, route: "SubQ", units: "mcg", defaultDose: 500, defaultVialMg: 10, color: "#f59e0b", synergies: ["tb-500", "kpv", "ghk-cu"], desc: "Body Protection Compound pentadecapeptide studied for tendon, ligament, soft-tissue, and GI mucosal repair." },
-      { id: "tb-500", name: "TB-500 (Thymosin Beta-4)", abbr: "TB5", category: "Research", halfLifeH: 72, route: "SubQ", units: "mg", defaultDose: 2.5, defaultVialMg: 10, color: "#f97316", synergies: ["bpc-157", "ghk-cu", "ipamorelin"], desc: "Synthetic segment of thymosin beta-4 associated with actin regulation, angiogenesis, and tissue recovery." },
-      { id: "ghk-cu", name: "GHK-Cu", abbr: "GHK", category: "Research", halfLifeH: 4, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 50, color: "#2dd4bf", synergies: ["bpc-157", "tb-500", "epitalon"], desc: "Copper-binding tripeptide researched for collagen remodeling, skin elasticity, and oxidative stress defense." },
-      { id: "kpv", name: "KPV", abbr: "KPV", category: "Research", halfLifeH: 3, route: "SubQ", units: "mcg", defaultDose: 500, defaultVialMg: 10, color: "#fb7185", synergies: ["bpc-157", "ll-37", "thymosin-alpha-1"], desc: "C-terminal tripeptide of alpha-MSH investigated for localized anti-inflammatory and barrier support." },
-      { id: "ll-37", name: "LL-37", abbr: "LL37", category: "Research", halfLifeH: 4, route: "SubQ", units: "mcg", defaultDose: 100, defaultVialMg: 5, color: "#e879f9", synergies: ["thymosin-alpha-1", "kpv", "bpc-157"], desc: "Human cathelicidin antimicrobial peptide studied for innate immune modulation and biofilm defense." },
-      { id: "thymosin-alpha-1", name: "Thymosin Alpha-1", abbr: "TA1", category: "Research", halfLifeH: 24, route: "SubQ", units: "mg", defaultDose: 1.5, defaultVialMg: 10, color: "#4ade80", synergies: ["ll-37", "epitalon", "bpc-157"], desc: "Thymic peptide investigated for T-cell maturation, immune surveillance, and inflammatory balance." },
-      { id: "cjc-1295-no-dac", name: "CJC-1295 (No DAC)", abbr: "CJC", category: "Research", halfLifeH: 2, route: "SubQ", units: "mcg", defaultDose: 100, defaultVialMg: 5, color: "#60a5fa", synergies: ["ipamorelin", "mk-677", "bpc-157"], desc: "Mod GRF(1-29) analog stimulating pulsatile growth hormone release without prolonged DAC binding." },
-      { id: "cjc-1295-dac", name: "CJC-1295 (With DAC)", abbr: "DAC", category: "Research", halfLifeH: 168, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 5, color: "#818cf8", synergies: ["ipamorelin", "bpc-157", "tb-500"], desc: "Drug Affinity Complex GHRH analog extending systemic growth hormone elevation across several days." },
-      { id: "ipamorelin", name: "Ipamorelin", abbr: "IPAM", category: "Research", halfLifeH: 2, route: "SubQ", units: "mcg", defaultDose: 200, defaultVialMg: 5, color: "#38bdf8", synergies: ["cjc-1295-no-dac", "sermorelin", "bpc-157"], desc: "Selective ghrelin/GHS-R1a secretagogue promoting clean GH pulses with minimal cortisol or prolactin spillover." },
-      { id: "sermorelin", name: "Sermorelin", abbr: "SERM", category: "Research", halfLifeH: 1.5, route: "SubQ", units: "mcg", defaultDose: 300, defaultVialMg: 5, color: "#a78bfa", synergies: ["ipamorelin", "mk-677", "bpc-157"], desc: "GHRH(1-29) peptide supporting pituitary GH secretion and slow-wave sleep architecture." },
-      { id: "tesamorelin", name: "Tesamorelin", abbr: "TESA", category: "FDA Approved", halfLifeH: 3, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#34d399", synergies: ["ipamorelin", "aod-9604", "bpc-157"], desc: "Stabilized GHRH analog studied for visceral adipose tissue reduction and IGF-1 stimulation." },
-      { id: "mk-677", name: "MK-677 (Ibutamoren)", abbr: "MK67", category: "Research", halfLifeH: 24, route: "Oral", units: "mg", defaultDose: 15, defaultVialMg: 100, color: "#fbbf24", synergies: ["cjc-1295-no-dac", "bpc-157", "nad-plus"], desc: "Orally bioavailable non-peptide ghrelin mimetic increasing GH and IGF-1 levels over 24 hours." },
-      { id: "aod-9604", name: "AOD-9604", abbr: "AOD", category: "Research", halfLifeH: 4, route: "SubQ", units: "mcg", defaultDose: 300, defaultVialMg: 5, color: "#fb923c", synergies: ["tesamorelin", "l-carnitine", "tirzepatide"], desc: "Modified hGH fragment (176-191) researched for lipolytic activity without full GH receptor signaling." },
-      { id: "hgh-fragment-176-191", name: "hGH Fragment 176-191", abbr: "F176", category: "Research", halfLifeH: 3, route: "SubQ", units: "mcg", defaultDose: 250, defaultVialMg: 5, color: "#f472b6", synergies: ["aod-9604", "ipamorelin", "l-carnitine"], desc: "C-terminal hGH peptide sequence investigated for targeted fat mobilization." },
-      { id: "hexarelin", name: "Hexarelin", abbr: "HEXA", category: "Research", halfLifeH: 1.5, route: "SubQ", units: "mcg", defaultDose: 100, defaultVialMg: 5, color: "#c084fc", synergies: ["cjc-1295-no-dac", "bpc-157", "tb-500"], desc: "Potent hexapeptide growth hormone secretagogue with strong acute GH release characteristics." },
-      { id: "epitalon", name: "Epitalon", abbr: "EPIT", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 5, defaultVialMg: 10, color: "#e879f9", synergies: ["thymosin-alpha-1", "ghk-cu", "nad-plus"], desc: "Synthetic tetrapeptide (Ala-Glu-Asp-Gly) studied for circadian melatonin rhythm and cellular longevity." },
-      { id: "mots-c", name: "MOTS-c", abbr: "MOTS", category: "Phase 2", halfLifeH: 5, route: "SubQ", units: "mg", defaultDose: 5, defaultVialMg: 10, color: "#2dd4bf", synergies: ["ss-31", "nad-plus", "retatrutide"], desc: "Mitochondrial-derived peptide activating AMPK pathways to support metabolic flexibility and exercise capacity." },
-      { id: "ss-31", name: "SS-31 (Elamipretide)", abbr: "SS31", category: "Phase 3", halfLifeH: 4, route: "SubQ", units: "mg", defaultDose: 4, defaultVialMg: 20, color: "#38bdf8", synergies: ["mots-c", "nad-plus", "bpc-157"], desc: "Cardiolipin-targeting mitochondrial peptide studied for inner membrane bioenergetics and ATP efficiency." },
-      { id: "humanin", name: "Humanin", abbr: "HUMN", category: "Research", halfLifeH: 3, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#818cf8", synergies: ["mots-c", "ss-31", "epitalon"], desc: "Mitochondrial-encoded cytoprotective peptide studied for neuroprotection and oxidative resilience." },
-      { id: "nad-plus", name: "NAD+ (Nicotinamide Adenine Dinucleotide)", abbr: "NAD+", category: "Research", halfLifeH: 3, route: "SubQ", units: "mg", defaultDose: 100, defaultVialMg: 500, color: "#60a5fa", synergies: ["mots-c", "ss-31", "glutathione"], desc: "Essential redox coenzyme supporting sirtuin activity, DNA repair pathways, and cellular energy." },
-      { id: "glutathione", name: "Glutathione (Reduced)", abbr: "GSH", category: "Research", halfLifeH: 2, route: "IM", units: "mg", defaultDose: 200, defaultVialMg: 1200, color: "#4ade80", synergies: ["nad-plus", "ghk-cu", "bpc-157"], desc: "Master intracellular tripeptide antioxidant involved in detoxification and redox homeostasis." },
-      { id: "l-carnitine", name: "L-Carnitine", abbr: "LCAR", category: "Research", halfLifeH: 15, route: "SubQ", units: "mg", defaultDose: 400, defaultVialMg: 2000, color: "#fb923c", synergies: ["mots-c", "aod-9604", "semaglutide"], desc: "Amino acid carrier transporting long-chain fatty acids into mitochondria for beta-oxidation." },
-      { id: "semax", name: "Semax", abbr: "SMAX", category: "Research", halfLifeH: 2.5, route: "SubQ", units: "mcg", defaultDose: 400, defaultVialMg: 10, color: "#a78bfa", synergies: ["selank", "nad-plus", "bpc-157"], desc: "ACTH(4-10) synthetic analog researched for BDNF expression, focus, and cognitive clarity." },
-      { id: "selank", name: "Selank", abbr: "SLNK", category: "Research", halfLifeH: 2, route: "SubQ", units: "mcg", defaultDose: 400, defaultVialMg: 10, color: "#34d399", synergies: ["semax", "epitalon", "bpc-157"], desc: "Tuftsin-derived heptapeptide studied for anxiolytic balance, GABAergic tone, and stress resilience." },
-      { id: "dihexa", name: "Dihexa", abbr: "DIHX", category: "Research", halfLifeH: 24, route: "Oral", units: "mg", defaultDose: 10, defaultVialMg: 100, color: "#c084fc", synergies: ["semax", "nad-plus", "mots-c"], desc: "Angiotensin IV analog investigated for HGF/c-Met signaling and synaptogenesis." },
-      { id: "pinealon", name: "Pinealon", abbr: "PINE", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#818cf8", synergies: ["epitalon", "selank", "nad-plus"], desc: "Short bioregulator tripeptide (Glu-Asp-Arg) studied for neuronal protection and circadian support." },
-      { id: "dsip", name: "DSIP (Delta Sleep-Inducing Peptide)", abbr: "DSIP", category: "Research", halfLifeH: 2, route: "SubQ", units: "mcg", defaultDose: 200, defaultVialMg: 5, color: "#60a5fa", synergies: ["epitalon", "selank", "ipamorelin"], desc: "Nonapeptide investigated for sleep architecture modulation and HPA-axis stress recovery." },
-      { id: "pt-141", name: "PT-141 (Bremelanotide)", abbr: "PT14", category: "FDA Approved", halfLifeH: 2.5, route: "SubQ", units: "mg", defaultDose: 1.5, defaultVialMg: 10, color: "#f43f5e", synergies: ["melanotan-2", "bpc-157", "nad-plus"], desc: "Cyclic melanocortin receptor agonist (MC3R/MC4R) acting centrally on arousal pathways." },
-      { id: "melanotan-2", name: "Melanotan II", abbr: "MT2", category: "Research", halfLifeH: 3, route: "SubQ", units: "mcg", defaultDose: 250, defaultVialMg: 10, color: "#f59e0b", synergies: ["pt-141", "ghk-cu", "bpc-157"], desc: "Non-selective melanocortin peptide stimulating melanogenesis alongside central MC4R effects." },
-      { id: "kisspeptin-10", name: "Kisspeptin-10", abbr: "KISS", category: "Research", halfLifeH: 1, route: "SubQ", units: "mcg", defaultDose: 100, defaultVialMg: 5, color: "#ec4899", synergies: ["gonadorelin", "hcg", "nad-plus"], desc: "Hypothalamic neuropeptide regulating GnRH pulsatility and downstream LH/FSH signaling." },
-      { id: "gonadorelin", name: "Gonadorelin", abbr: "GONA", category: "FDA Approved", halfLifeH: 0.5, route: "SubQ", units: "mcg", defaultDose: 100, defaultVialMg: 2, color: "#38bdf8", synergies: ["kisspeptin-10", "hcg", "bpc-157"], desc: "Synthetic GnRH decapeptide stimulating anterior pituitary gonadotropin release." },
-      { id: "hcg", name: "HCG (Human Chorionic Gonadotropin)", abbr: "HCG", category: "FDA Approved", halfLifeH: 36, route: "SubQ", units: "IU", defaultDose: 500, defaultVialMg: 5000, color: "#10b981", synergies: ["gonadorelin", "kisspeptin-10", "l-carnitine"], desc: "Glycoprotein hormone analoging LH activity on Leydig/ovarian cells." },
-      { id: "igf-1-lr3", name: "IGF-1 LR3", abbr: "LR3", category: "Research", halfLifeH: 24, route: "SubQ", units: "mcg", defaultDose: 40, defaultVialMg: 1, color: "#22d3ee", synergies: ["ipamorelin", "bpc-157", "tb-500"], desc: "Long R3 IGF-1 analog with reduced IGFBP affinity for prolonged anabolic and nutrient-partitioning signaling." },
-      { id: "igf-1-des", name: "IGF-1 DES (1-3)", abbr: "IDES", category: "Research", halfLifeH: 1, route: "SubQ", units: "mcg", defaultDose: 50, defaultVialMg: 1, color: "#2dd4bf", synergies: ["bpc-157", "tb-500", "mots-c"], desc: "Truncated IGF-1 variant with high receptor potency and short systemic half-life." },
-      { id: "mgf-pegylated", name: "PEG-MGF", abbr: "PMGF", category: "Research", halfLifeH: 48, route: "SubQ", units: "mcg", defaultDose: 200, defaultVialMg: 2, color: "#fbbf24", synergies: ["bpc-157", "tb-500", "igf-1-lr3"], desc: "Pegylated Mechano Growth Factor isoform studied for satellite cell activation and muscle repair." },
-      { id: "follistatin-344", name: "Follistatin-344", abbr: "FST", category: "Research", halfLifeH: 12, route: "SubQ", units: "mcg", defaultDose: 100, defaultVialMg: 1, color: "#a855f7", synergies: ["igf-1-lr3", "bpc-157", "mots-c"], desc: "Autocrine glycoprotein binding TGF-beta superfamily ligands including myostatin in research models." },
-      { id: "ara-290", name: "ARA-290 (Cibinetide)", abbr: "ARA", category: "Phase 2", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 4, defaultVialMg: 10, color: "#38bdf8", synergies: ["bpc-157", "ss-31", "nad-plus"], desc: "Engineered erythropoietin helix-B peptide targeting the innate repair receptor without hematocrit rise." },
-      { id: "vip", name: "VIP (Vasoactive Intestinal Peptide)", abbr: "VIP", category: "Research", halfLifeH: 1.5, route: "SubQ", units: "mcg", defaultDose: 50, defaultVialMg: 5, color: "#2dd4bf", synergies: ["bpc-157", "kpv", "thymosin-alpha-1"], desc: "28-amino-acid neuropeptide researched for airway/vascular tone and cytokine modulation." },
-      { id: "pnc-27", name: "PNC-27", abbr: "PNC", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 5, defaultVialMg: 10, color: "#f97316", synergies: ["nad-plus", "glutathione", "mots-c"], desc: "HDM-2 binding amphipathic peptide studied in experimental membrane-disruption research." },
-      { id: "foxo4-dri", name: "FOXO4-DRI", abbr: "FOXO", category: "Research", halfLifeH: 6, route: "SubQ", units: "mg", defaultDose: 5, defaultVialMg: 10, color: "#e879f9", synergies: ["epitalon", "nad-plus", "ss-31"], desc: "D-retro-inverso senolytic peptide researched for senescent cell clearance pathways." },
-      { id: "bpc-tb-blend", name: "Wolverine Blend (BPC-157 + TB-500)", abbr: "WLV", category: "Blends", halfLifeH: 18, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#f59e0b", synergies: ["ghk-cu", "kpv", "ipamorelin"], desc: "Combined BPC-157 and TB-500 formulation streamlined for soft-tissue and recovery protocols." },
-      { id: "cjc-ipa-blend", name: "CJC-1295 (No DAC) + Ipamorelin Blend", abbr: "CJIP", category: "Blends", halfLifeH: 2, route: "SubQ", units: "mcg", defaultDose: 250, defaultVialMg: 10, color: "#38bdf8", synergies: ["bpc-157", "mk-677", "sermorelin"], desc: "Synergistic GHRH + GHRP blend pairing CJC-1295 (No DAC) with Ipamorelin in a single draw." },
-      { id: "klow-glow-blend", name: "GLOW Blend (GHK-Cu + BPC-157 + TB-500)", abbr: "GLOW", category: "Blends", halfLifeH: 12, route: "SubQ", units: "mg", defaultDose: 3, defaultVialMg: 70, color: "#2dd4bf", synergies: ["kpv", "epitalon", "glutathione"], desc: "Multi-peptide dermal and tissue-remodeling blend combining GHK-Cu, BPC-157, and TB-500." },
-      { id: "sema-cagri-blend", name: "Semaglutide + Cagrilintide Blend", abbr: "SECA", category: "Blends", halfLifeH: 174, route: "SubQ", units: "mg", defaultDose: 1.5, defaultVialMg: 10, color: "#818cf8", synergies: ["bpc-157", "mots-c", "nad-plus"], desc: "Combined GLP-1 and amylin receptor agonist blend studied for dual satiety pathways." },
-      { id: "tesa-ipa-blend", name: "Tesamorelin + Ipamorelin Blend", abbr: "TEIP", category: "Blends", halfLifeH: 2.5, route: "SubQ", units: "mg", defaultDose: 2.2, defaultVialMg: 12, color: "#34d399", synergies: ["aod-9604", "bpc-157", "l-carnitine"], desc: "Dual secretagogue blend pairing Tesamorelin with Ipamorelin for GH/IGF-1 support." },
-      { id: "semax-selank-blend", name: "Semax + Selank Blend", abbr: "SMXL", category: "Blends", halfLifeH: 2.2, route: "SubQ", units: "mcg", defaultDose: 600, defaultVialMg: 20, color: "#a78bfa", synergies: ["nad-plus", "epitalon", "dsip"], desc: "Nootropic and stress-balance peptide blend pairing Semax with Selank." },
-      { id: "bac-water", name: "Bacteriostatic Water (0.9% Benzyl Alcohol)", abbr: "BAC", category: "Diluent", halfLifeH: 0, route: "Diluent", units: "mL", defaultDose: 2, defaultVialMg: 30, color: "#94a3b8", synergies: ["bpc-157", "retatrutide", "tirzepatide"], desc: "Sterile water containing 0.9% benzyl alcohol preservative for multi-dose lyophilized peptide reconstitution." },
-      { id: "sterile-water", name: "Sterile Water for Injection", abbr: "SWFI", category: "Diluent", halfLifeH: 0, route: "Diluent", units: "mL", defaultDose: 1, defaultVialMg: 10, color: "#cbd5e1", synergies: ["glutathione", "nad-plus", "bac-water"], desc: "Preservative-free sterile water intended for single-use reconstitution or specific sensitivities." },
-      { id: "sodium-chloride-09", name: "0.9% Sodium Chloride (Normal Saline)", abbr: "NS09", category: "Diluent", halfLifeH: 0, route: "Diluent", units: "mL", defaultDose: 2, defaultVialMg: 30, color: "#64748b", synergies: ["glutathione", "ara-290", "bac-water"], desc: "Isotonic saline diluent used for select peptide and injectable preparations." },
-      { id: "acetic-acid-06", name: "0.6% Acetic Acid Solution", abbr: "AA06", category: "Diluent", halfLifeH: 0, route: "Diluent", units: "mL", defaultDose: 1, defaultVialMg: 10, color: "#eab308", synergies: ["aod-9604", "hgh-fragment-176-191", "bac-water"], desc: "Mildly acidic diluent occasionally used to aid solubility of hydrophobic research peptides." },
-      { id: "survodutide-b", name: "CagriSema Research Ref", abbr: "CSRF", category: "Phase 3", halfLifeH: 168, route: "SubQ", units: "mg", defaultDose: 1, defaultVialMg: 5, color: "#38bdf8", synergies: ["semaglutide", "cagrilintide", "retatrutide"], desc: "Reference metabolic protocol entry for combined GLP-1 and amylin tracking." },
-      { id: "bioregulator-thyroid", name: "Thyroid Bioregulator Peptide", abbr: "THYR", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#14b8a6", synergies: ["epitalon", "pinealon", "nad-plus"], desc: "Short-chain peptide bioregulator studied for endocrine cellular homeostasis." },
-      { id: "bioregulator-cardio", name: "Cardio Bioregulator Peptide", abbr: "CARD", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#ef4444", synergies: ["ss-31", "mots-c", "nad-plus"], desc: "Short-chain bioregulator researched for myocardial energetic and recovery support." },
-      { id: "bioregulator-hepatic", name: "Hepatic Bioregulator Peptide", abbr: "HEPA", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#84cc16", synergies: ["glutathione", "bpc-157", "nad-plus"], desc: "Bioregulator peptide investigated for hepatocyte resilience and metabolic clearance." },
-      { id: "bioregulator-renal", name: "Renal Bioregulator Peptide", abbr: "RENA", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#06b6d4", synergies: ["ara-290", "bpc-157", "glutathione"], desc: "Short peptide bioregulator studied for renal tubular stress and fluid balance." },
-      { id: "bioregulator-vascular", name: "Vascular Bioregulator Peptide", abbr: "VASC", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#6366f1", synergies: ["bpc-157", "tb-500", "ghk-cu"], desc: "Bioregulator peptide researched for endothelial function and microcirculation." },
-      { id: "bioregulator-chondro", name: "Chondro Bioregulator Peptide", abbr: "CHND", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#f59e0b", synergies: ["bpc-157", "tb-500", "ghk-cu"], desc: "Cartilage-targeted short peptide studied for joint matrix and connective resilience." },
-      { id: "bioregulator-retinal", name: "Retinal Bioregulator Peptide", abbr: "RETI", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#a855f7", synergies: ["ss-31", "epitalon", "glutathione"], desc: "Short bioregulator peptide investigated for retinal and photoreceptor oxidative support." },
-      { id: "bioregulator-prostate", name: "Prostate Bioregulator Peptide", abbr: "PRST", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#0ea5e9", synergies: ["zinc-co", "epitalon", "bpc-157"], desc: "Tissue-specific bioregulator peptide studied for urogenital cellular balance." },
-      { id: "zinc-co", name: "Zinc-Thymulin Complex", abbr: "ZTHM", category: "Research", halfLifeH: 6, route: "SubQ", units: "mg", defaultDose: 1, defaultVialMg: 10, color: "#10b981", synergies: ["thymosin-alpha-1", "ghk-cu", "bpc-157"], desc: "Zinc-bound thymic nonapeptide studied for immune signaling and hair/dermal recovery." },
-      { id: "peptide-cortagen", name: "Cortagen", abbr: "CORT", category: "Research", halfLifeH: 2, route: "SubQ", units: "mcg", defaultDose: 200, defaultVialMg: 5, color: "#8b5cf6", synergies: ["pinealon", "semax", "selank"], desc: "Tetrapeptide (Ala-Glu-Asp-Pro) researched for neurocognitive and stress-axis modulation." },
-      { id: "peptide-vesugen", name: "Vesugen", abbr: "VESU", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#ec4899", synergies: ["bpc-157", "tb-500", "bioregulator-vascular"], desc: "Tripeptide (Lys-Glu-Asp) studied for vascular elasticity and microcirculatory support." },
-      { id: "peptide-bronchogen", name: "Bronchogen", abbr: "BRON", category: "Research", halfLifeH: 2, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#38bdf8", synergies: ["vip", "thymosin-alpha-1", "glutathione"], desc: "Tetrapeptide (Ala-Glu-Asp-Leu) investigated for bronchial epithelial recovery." }
+      ...BASE_COMPOUNDS,
+      ...EXTRA_TITLES.map(([name, abbr, category, halfLifeH, route, units, defaultDose, defaultVialMg, color, synergies], idx) => {
+        const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `entry-${idx}`;
+        return {
+          id: slug,
+          name,
+          abbr,
+          category,
+          halfLifeH,
+          route,
+          units,
+          defaultDose,
+          defaultVialMg,
+          color,
+          synergies,
+          role: `Targeted ${name.toLowerCase()} studied for organ-specific cellular balance and recovery.`,
+          context: "Included in the PepLog reference index for cycling, pairing, and long-range protocol notes.",
+          dosingNotes: halfLifeH ? `~${halfLifeH}h reference half-life; commonly run in structured short courses.` : "Reference entry for protocol tracking.",
+          storageNotes: "Refrigerate at 2–8°C after mixing and protect from light."
+        };
+      })
     ];
 
     const ZONES = [
@@ -418,23 +672,27 @@
       { id: "right-deltoid", label: "Right Deltoid", short: "R. Delt" }
     ];
 
-    const CATEGORIES = ["All", "FDA Approved", "Phase 3", "Phase 2", "Phase 1", "Research", "Blends", "Diluent"];
+    const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const CATEGORIES = ["All", "FDA Approved", "Phase 3", "Phase 2", "Research", "Blends", "Diluent"];
 
-    const STORAGE_KEY = "peplog_state_v3";
-    const WIPED_FLAG_KEY = "peplog_wiped_v3";
+    const STORAGE_KEY = "peplog_state_v5";
+    const WIPED_FLAG_KEY = "peplog_wiped_v5";
 
     const DEFAULT_SETTINGS = {
-      theme: "dark", // system | dark | light
-      unit: "lbs", // lbs | kg
-      device: "u100-100", // u100-30 | u100-50 | u100-100 | pen-60
+      theme: "dark",
+      unit: "lbs",
+      device: "u100-100",
       shelfLifeDays: 28,
+      photoDayOfWeek: 0, // 0 = Sunday .. 6 = Saturday
       activeZones: ZONES.map(z => z.id),
       needsPostWipeSetup: false
     };
 
-    function daysAgoIso(days) {
-      return new Date(Date.now() - days * 86400000).toISOString();
+    function todayKey() { return dayKeyFromDate(new Date()); }
+    function dayKeyFromDate(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
+    function daysAgoIso(days) { return new Date(Date.now() - days * 86400000).toISOString(); }
 
     function createDemoState() {
       return {
@@ -450,35 +708,24 @@
           { id: "v3", compoundId: "ghk-cu", totalMg: 50, remainingMg: 36, bacMl: 2.5, reconDate: daysAgoIso(29), label: "Vial C" }
         ],
         doseLogs: [
-          { id: "l1", compoundId: "bpc-157", dose: 500, units: "mcg", zone: "left-abdomen", timestamp: new Date(Date.now() - 4 * 3600000).toISOString(), dayKey: todayKey() },
-          { id: "l2", compoundId: "retatrutide", dose: 2, units: "mg", zone: "right-abdomen", timestamp: daysAgoIso(5), dayKey: dayKeyFromDate(new Date(Date.now() - 5 * 86400000)) }
+          { id: "l1", compoundId: "bpc-157", dose: 500, units: "mcg", zone: "left-abdomen", timestamp: new Date(Date.now() - 4 * 3600000).toISOString(), dayKey: todayKey() }
         ],
         checkIns: [
-          { id: "c1", date: todayKey(), energy: 8, sleep: 8, appetite: 4, recovery: 9, notes: "Steady morning focus; crisp recovery." }
+          { id: "c1", date: todayKey(), energy: 8, sleep: 8, appetite: 4, recovery: 9, notes: "Steady focus and calm digestion." }
         ],
         weights: [
-          { id: "w1", date: daysAgoIso(21), lbs: 186.4, fasted: true },
-          { id: "w2", date: daysAgoIso(14), lbs: 184.2, fasted: true },
-          { id: "w3", date: daysAgoIso(7), lbs: 182.6, fasted: true },
-          { id: "w4", date: new Date().toISOString(), lbs: 181.0, fasted: true }
+          { id: "w1", date: daysAgoIso(28), lbs: 188.2, fasted: true },
+          { id: "w2", date: daysAgoIso(21), lbs: 186.4, fasted: true },
+          { id: "w3", date: daysAgoIso(14), lbs: 184.2, fasted: false },
+          { id: "w4", date: daysAgoIso(7), lbs: 182.6, fasted: true },
+          { id: "w5", date: new Date().toISOString(), lbs: 181.0, fasted: true }
         ],
         milestones: [
-          { id: "m1", title: "Week 3 Protocol Adherence", target: "21 Days", completed: true },
-          { id: "m2", title: "5 lb Body Mass Shift", target: "181.4 lbs", completed: true },
+          { id: "m1", title: "Week 3 Protocol Consistency", target: "21 Days", completed: true },
+          { id: "m2", title: "7 lb Body Mass Shift", target: "181.2 lbs", completed: true },
           { id: "m3", title: "Full 6-Zone Rotation Cycle", target: "6 Zones", completed: false }
         ],
-        photoSessions: [
-          {
-            id: "ps1",
-            date: new Date().toISOString(),
-            note: "Baseline 3-angle check-in",
-            angles: {
-              front: null,
-              side: null,
-              rear: null
-            }
-          }
-        ]
+        photoSessions: []
       };
     }
 
@@ -495,34 +742,15 @@
       };
     }
 
-    function todayKey() {
-      return dayKeyFromDate(new Date());
-    }
-
-    function dayKeyFromDate(d) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
-    }
-
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          return {
-            ...createEmptyState(false),
-            ...parsed,
-            settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) }
-          };
+          return { ...createEmptyState(false), ...parsed, settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) } };
         }
-        if (localStorage.getItem(WIPED_FLAG_KEY) === "1") {
-          return createEmptyState(true);
-        }
-      } catch (e) {
-        console.warn("Storage load fallback:", e);
-      }
+        if (localStorage.getItem(WIPED_FLAG_KEY) === "1") return createEmptyState(true);
+      } catch (e) {}
       return createDemoState();
     }
 
@@ -531,23 +759,24 @@
     let scrollCondensed = false;
     let lastScrollY = 0;
     let completedDrawerOpen = false;
-    let exitingDoseIds = new Set();
     let compendiumQuery = "";
     let compendiumCategory = "All";
-    let selectedCurveCompoundId = null;
-    let curveOffsetHours = 0;
-    let weightFilter = "all"; // all | fasted | fed
+    let weightFilter = "all";
+    let selectedTodayZoneId = null;
+    let selectedWeightPointIdx = null;
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn("Storage save warning:", e);
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
     function getCompound(id) {
       return CATALOG.find(c => c.id === id) || CATALOG[0];
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = (hex || "#38bdf8").replace("#", "");
+      const num = parseInt(clean.length === 3 ? clean.split("").map(x => x + x).join("") : clean, 16);
+      return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
     }
 
     function applyTheme() {
@@ -557,32 +786,17 @@
         resolved = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       }
       document.documentElement.setAttribute("data-theme", resolved);
-      const activeComp = getActivePhaseCompound();
-      const glow = hexToRgba(activeComp.color, 0.25);
-      document.documentElement.style.setProperty("--phase-glow", glow);
+      const activeComp = state.protocols[0] ? getCompound(state.protocols[0].compoundId) : CATALOG[0];
+      document.documentElement.style.setProperty("--phase-glow", hexToRgba(activeComp.color, 0.26));
       document.documentElement.style.setProperty("--phase-accent", activeComp.color);
     }
 
-    function getActivePhaseCompound() {
-      if (selectedCurveCompoundId) return getCompound(selectedCurveCompoundId);
-      if (state.protocols.length > 0) return getCompound(state.protocols[0].compoundId);
-      return CATALOG[0];
-    }
-
-    function hexToRgba(hex, alpha) {
-      const clean = (hex || "#38bdf8").replace("#", "");
-      const num = parseInt(clean.length === 3 ? clean.split("").map(x => x + x).join("") : clean, 16);
-      const r = (num >> 16) & 255;
-      const g = (num >> 8) & 255;
-      const b = num & 255;
-      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    function convertWeightVal(lbsVal) {
+      return state.settings.unit === "kg" ? lbsVal * 0.45359237 : Number(lbsVal);
     }
 
     function formatWeight(lbsVal) {
-      if (state.settings.unit === "kg") {
-        return `${(lbsVal * 0.45359237).toFixed(1)} kg`;
-      }
-      return `${Number(lbsVal).toFixed(1)} lbs`;
+      return `${convertWeightVal(lbsVal).toFixed(1)} ${state.settings.unit}`;
     }
 
     function parseInputWeightToLbs(val) {
@@ -594,80 +808,186 @@
     function getNextRotationZone() {
       const allowed = ZONES.filter(z => state.settings.activeZones.includes(z.id));
       const pool = allowed.length > 0 ? allowed : ZONES;
-      const recentLog = [...state.doseLogs].reverse().find(l => pool.some(z => z.id === l.zone));
-      if (!recentLog) return pool[0];
-      const idx = pool.findIndex(z => z.id === recentLog.zone);
-      return pool[(idx + 1) % pool.length];
+      const recent = [...state.doseLogs].reverse().find(l => pool.some(z => z.id === l.zone));
+      if (!recent) return pool[0];
+      return pool[(pool.findIndex(z => z.id === recent.zone) + 1) % pool.length];
+    }
+
+    function getActiveTodayZone() {
+      const nextZone = getNextRotationZone();
+      if (selectedTodayZoneId) {
+        const chosen = ZONES.find(z => z.id === selectedTodayZoneId);
+        if (chosen) return chosen;
+      }
+      return nextZone;
+    }
+
+    function hasPhotoSetLoggedToday() {
+      const tKey = todayKey();
+      return state.photoSessions.some(ps => dayKeyFromDate(new Date(ps.date)) === tKey);
+    }
+
+    function isWeeklyPhotoReminderDueToday() {
+      const todayWeekday = new Date().getDay();
+      const targetWeekday = Number(state.settings.photoDayOfWeek ?? 0);
+      return todayWeekday === targetWeekday && !hasPhotoSetLoggedToday();
+    }
+
+    function renderRotationMapGraphic() {
+      const recommended = getNextRotationZone();
+      const activeZone = getActiveTodayZone();
+      const zoneNodes = [
+        { id: "left-deltoid", cx: 88, cy: 52, label: "L. Delt" },
+        { id: "right-deltoid", cx: 192, cy: 52, label: "R. Delt" },
+        { id: "left-abdomen", cx: 112, cy: 96, label: "L. Abd" },
+        { id: "right-abdomen", cx: 168, cy: 96, label: "R. Abd" },
+        { id: "left-thigh", cx: 108, cy: 148, label: "L. Thigh" },
+        { id: "right-thigh", cx: 172, cy: 148, label: "R. Thigh" }
+      ];
+
+      return `
+        <div class="glass-card p-4 mb-4">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div>
+              <span class="text-[11px] uppercase tracking-wider text-slate-400">6-Zone Injection Rotation</span>
+              <p class="text-sm font-bold mt-0.5">${activeZone.label} <span class="text-xs font-normal text-slate-400">(${activeZone.id === recommended.id ? "Next in rotation" : "Manual preview"})</span></p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${activeZone.id !== recommended.id ? `<button onclick="selectedTodayZoneId=null; render();" class="tactile-btn text-[11px] px-2.5 py-1 rounded-full bg-white/10 text-sky-200">Reset to Next</button>` : ""}
+              <span class="mono text-xs px-2.5 py-1 rounded-full bg-sky-400/15 text-sky-300 border border-sky-400/30">${activeZone.short}</span>
+            </div>
+          </div>
+
+          <div class="glass-well p-3 flex flex-col sm:flex-row items-center gap-3">
+            <svg viewBox="0 0 280 184" class="w-full sm:w-48 h-36 shrink-0" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="140" cy="22" r="12" fill="rgba(148,163,184,0.14)" stroke="rgba(255,255,255,0.28)" stroke-width="1.3" />
+              <path d="M122 38 Q140 34 158 38 L166 116 L114 116 Z" fill="rgba(148,163,184,0.12)" stroke="rgba(255,255,255,0.25)" stroke-width="1.3" />
+              <path d="M122 40 L84 68 L94 78 L120 58" fill="rgba(148,163,184,0.10)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+              <path d="M158 40 L196 68 L186 78 L160 58" fill="rgba(148,163,184,0.10)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+              <path d="M118 116 L104 176 L122 176 L134 122" fill="rgba(148,163,184,0.10)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+              <path d="M162 116 L176 176 L158 176 L146 122" fill="rgba(148,163,184,0.10)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+              <line x1="140" y1="42" x2="140" y2="114" stroke="rgba(255,255,255,0.12)" stroke-dasharray="2 3" />
+
+              ${zoneNodes.map(n => {
+                const enabled = state.settings.activeZones.includes(n.id);
+                const isSelected = activeZone.id === n.id;
+                const isRec = recommended.id === n.id;
+                const fill = isSelected ? "#38bdf8" : isRec ? "#10b981" : enabled ? "rgba(255,255,255,0.18)" : "rgba(100,116,139,0.14)";
+                const stroke = isSelected ? "#e0f2fe" : isRec ? "#a7f3d0" : "rgba(255,255,255,0.35)";
+                return `
+                  <g onclick="selectedTodayZoneId='${n.id}'; render();" style="cursor:pointer">
+                    ${isSelected ? `<circle cx="${n.cx}" cy="${n.cy}" r="14" fill="rgba(56,189,248,0.24)" />` : ""}
+                    <circle cx="${n.cx}" cy="${n.cy}" r="8.5" fill="${fill}" stroke="${stroke}" stroke-width="1.5" />
+                    <text x="${n.cx}" y="${n.cy + 20}" text-anchor="middle" fill="${isSelected ? "#f8fafc" : "rgba(203,213,225,0.8)"}" font-family="Inter, sans-serif" font-size="8.5" font-weight="${isSelected ? "700" : "500"}">${n.label}</text>
+                  </g>
+                `;
+              }).join("")}
+            </svg>
+
+            <div class="grid grid-cols-2 gap-1.5 w-full">
+              ${ZONES.map(z => {
+                const enabled = state.settings.activeZones.includes(z.id);
+                const isSelected = activeZone.id === z.id;
+                const isRec = recommended.id === z.id;
+                return `
+                  <button onclick="selectedTodayZoneId='${z.id}'; render();" class="tactile-btn px-2.5 py-1.5 rounded-xl text-left text-[11px] font-semibold flex items-center justify-between ${isSelected ? "bg-sky-400/25 border border-sky-300/60 text-white" : enabled ? "bg-white/5 border border-white/10 text-slate-200" : "bg-black/25 border border-white/5 text-slate-500"}">
+                    <span class="truncate">${z.short}</span>
+                    ${isSelected ? `<span class="mono text-[9px] text-sky-200">ACTIVE</span>` : isRec ? `<span class="mono text-[9px] text-emerald-300">NEXT</span>` : ""}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     // =========================================================================
-    // 2. VISUAL SCHEMATICS: 2D SQUAT 3 mL VIAL & SYRINGE/PEN
+    // 2. 2D SQUAT 3 mL VIAL & NEEDLE-SIDE SYRINGE / PEN BARREL SCHEMATICS
     // =========================================================================
     function renderSquatVialSVG(compound, size = 56) {
       const c = compound.color || "#38bdf8";
       return `
         <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
-          <rect x="20" y="6" width="24" height="8" rx="2.5" fill="#cbd5e1" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+          <rect x="20" y="6" width="24" height="8" rx="2.5" fill="#cbd5e1" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
           <rect x="18" y="13" width="28" height="4" rx="1.5" fill="#64748b"/>
-          <rect x="11" y="17" width="42" height="39" rx="10" fill="${hexToRgba(c, 0.22)}" stroke="${hexToRgba(c, 0.72)}" stroke-width="1.6"/>
-          <rect x="13" y="25" width="38" height="22" rx="4" fill="rgba(248, 250, 252, 0.92)"/>
-          <line x1="13" y1="25" x2="51" y2="25" stroke="${c}" stroke-width="2"/>
+          <rect x="11" y="17" width="42" height="39" rx="10" fill="${hexToRgba(c, 0.24)}" stroke="${hexToRgba(c, 0.78)}" stroke-width="1.6"/>
+          <rect x="13" y="25" width="38" height="22" rx="4" fill="rgba(248, 250, 252, 0.94)"/>
+          <line x1="13" y1="25" x2="51" y2="25" stroke="${c}" stroke-width="2.2"/>
           <text x="32" y="39" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-weight="700" font-size="9.5" letter-spacing="0.4">${compound.abbr}</text>
-          <path d="M16 20 V51" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M16 20 V51" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
         </svg>
       `;
     }
 
     function renderDeliverySchematic(doseValue, units, vial) {
       const device = state.settings.device;
-      let doseMg = units === "mcg" ? doseValue / 1000 : units === "IU" ? doseValue / 100 : doseValue;
-      let concMgPerMl = 5;
-      if (vial && vial.bacMl > 0) {
-        concMgPerMl = vial.totalMg / vial.bacMl;
-      }
+      const doseMg = units === "mcg" ? doseValue / 1000 : units === "IU" ? doseValue / 100 : doseValue;
+      const concMgPerMl = vial && vial.bacMl > 0 ? vial.totalMg / vial.bacMl : 5;
       const mlNeeded = concMgPerMl > 0 ? doseMg / concMgPerMl : 0.1;
       const u100Units = Math.max(1, Math.round(mlNeeded * 100));
 
       const maxUnits = device === "u100-30" ? 30 : device === "u100-50" ? 50 : device === "pen-60" ? 60 : 100;
-      const fillPct = Math.min(100, Math.max(6, (u100Units / maxUnits) * 100));
+      const fillPct = Math.min(100, Math.max(4, (u100Units / maxUnits) * 100));
       const overCap = u100Units > maxUnits;
-      const deviceTitle = device === "pen-60" ? "60-Unit Pen Cartridge" : `U-100 Syringe (${maxUnits}u)`;
+      const deviceTitle = device === "pen-60" ? "60-Unit Pen Cartridge" : `U-100 Syringe (${(maxUnits / 100).toFixed(1)} mL / ${maxUnits}u)`;
+
+      const barrelLeft = 44;
+      const barrelRight = 240;
+      const barrelWidth = barrelRight - barrelLeft;
+      const fluidWidth = Math.min(barrelWidth - 2, (fillPct / 100) * (barrelWidth - 2));
+      const fluidLeftX = barrelRight - 1 - fluidWidth;
+      const stopperX = Math.max(barrelLeft + 2, fluidLeftX - 3);
+
+      const ticks = Array.from({ length: 11 }).map((_, idx) => {
+        const x = barrelRight - (idx / 10) * barrelWidth;
+        const major = idx % 2 === 0;
+        const val = Math.round((idx / 10) * maxUnits);
+        return `
+          <line x1="${x.toFixed(1)}" y1="11" x2="${x.toFixed(1)}" y2="${major ? 20 : 16}" stroke="rgba(248,250,252,0.65)" stroke-width="${major ? 1.3 : 0.9}" />
+          ${major ? `<text x="${x.toFixed(1)}" y="31" text-anchor="middle" fill="rgba(226,232,240,0.82)" font-family="JetBrains Mono, monospace" font-size="7.5">${val}u</text>` : ""}
+        `;
+      }).join("");
 
       return `
         <div class="glass-well p-3 mt-2.5">
           <div class="flex items-center justify-between text-[11px] mb-1.5">
             <span class="font-semibold text-slate-200">${deviceTitle}</span>
-            <span class="mono font-bold ${overCap ? "text-amber-400" : "text-sky-300"}">${u100Units}u (${mlNeeded.toFixed(2)} mL)</span>
+            <span class="mono font-bold tabular-nums ${overCap ? "text-amber-400" : "text-sky-300"}">${u100Units}u (${mlNeeded.toFixed(2)} mL) · Needle Side</span>
           </div>
-          <div class="relative h-6 rounded-lg bg-slate-950/80 border border-white/15 overflow-hidden flex items-center px-1">
-            <div style="width:${fillPct}%" class="h-4 rounded ${overCap ? "bg-amber-400/80" : "bg-gradient-to-r from-sky-400 to-emerald-400"} transition-all duration-300"></div>
-            <div class="absolute inset-0 flex justify-between px-2 pointer-events-none opacity-45">
-              ${Array.from({ length: 9 }).map(() => `<span class="w-[1px] h-full bg-white/40"></span>`).join("")}
-            </div>
-          </div>
-          ${overCap ? `<p class="text-[11px] text-amber-300 mt-1.5">Exceeds ${maxUnits}u barrel capacity — split into two draws or step up syringe size.</p>` : ""}
+          <svg viewBox="0 0 284 36" class="w-full h-9 overflow-visible" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="13.5" width="10" height="9" rx="2" fill="#94a3b8" />
+            <rect x="12" y="16.5" width="${Math.max(6, stopperX - 12)}" height="3" fill="#cbd5e1" />
+            <rect x="${stopperX}" y="12.2" width="7" height="11.6" rx="1.5" fill="#1e293b" stroke="#94a3b8" stroke-width="0.9" />
+            <rect x="${barrelLeft}" y="11" width="${barrelWidth}" height="14" rx="2.5" fill="rgba(15, 23, 42, 0.72)" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+            <rect x="${fluidLeftX.toFixed(1)}" y="12.2" width="${fluidWidth.toFixed(1)}" height="11.6" rx="1.5" fill="${overCap ? "#f59e0b" : "#38bdf8"}" fill-opacity="0.78" />
+            ${ticks}
+            <rect x="${barrelRight}" y="14.5" width="12" height="7" rx="1.5" fill="#cbd5e1" />
+            <line x1="${barrelRight + 12}" y1="18" x2="280" y2="18" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          ${overCap ? `<p class="text-[11px] text-amber-300 mt-1">Exceeds ${maxUnits}u barrel capacity — split draw or choose a larger syringe.</p>` : ""}
         </div>
       `;
     }
 
     // =========================================================================
-    // 3. TODAY QUEUE, AUTO-REMOVAL, ALL CAUGHT UP & COLLAPSIBLE HISTORY
+    // 3. TODAY QUEUE, AUTO-REMOVAL, ALL CAUGHT UP & WEEKLY PHOTO REMINDER
     // =========================================================================
     function getScheduledDosesForToday() {
       const tKey = todayKey();
       const loggedToday = state.doseLogs.filter(l => l.dayKey === tKey);
       return state.protocols
         .filter(p => p.active)
-        .map(p => {
-          const alreadyLogged = loggedToday.some(l => l.protocolId === p.id || (l.compoundId === p.compoundId && !l.protocolId));
-          return { ...p, completedToday: alreadyLogged };
-        });
+        .map(p => ({
+          ...p,
+          completedToday: loggedToday.some(l => l.protocolId === p.id || (l.compoundId === p.compoundId && !l.protocolId))
+        }));
     }
 
     function handleLogDose(protocolId, compoundId, dose, units) {
-      const zone = getNextRotationZone();
+      const zone = getActiveTodayZone();
       const cardEl = document.getElementById(`dose-card-${protocolId || compoundId}`);
-      const doRecord = () => {
+      const commit = () => {
         state.doseLogs.push({
           id: "log_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
           protocolId,
@@ -683,17 +1003,16 @@
           const mgUsed = units === "mcg" ? dose / 1000 : units === "IU" ? dose / 100 : dose;
           vial.remainingMg = Math.max(0, Number((vial.remainingMg - mgUsed).toFixed(3)));
         }
-        exitingDoseIds.delete(protocolId || compoundId);
+        selectedTodayZoneId = null;
         saveState();
         render();
       };
 
       if (cardEl) {
-        exitingDoseIds.add(protocolId || compoundId);
         cardEl.classList.add("dose-exit");
-        setTimeout(doRecord, 260);
+        setTimeout(commit, 260);
       } else {
-        doRecord();
+        commit();
       }
     }
 
@@ -716,7 +1035,10 @@
       const pending = scheduled.filter(d => !d.completedToday);
       const completedTodayLogs = state.doseLogs.filter(l => l.dayKey === todayKey());
       const nextZone = getNextRotationZone();
+      const activeZone = getActiveTodayZone();
       const latestCheckIn = state.checkIns.find(c => c.date === todayKey()) || state.checkIns[state.checkIns.length - 1];
+      const photoReminderDue = isWeeklyPhotoReminderDueToday();
+      const photoDayName = WEEKDAYS[Number(state.settings.photoDayOfWeek ?? 0)] || "Sunday";
 
       const expiredVials = state.vials.filter(v => {
         const days = Math.floor((Date.now() - new Date(v.reconDate).getTime()) / 86400000);
@@ -735,11 +1057,26 @@
         </div>
       `;
 
+      if (photoReminderDue) {
+        html += `
+          <div class="glass-card p-4 mb-4 border-sky-400/50" style="box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.4), 0 0 28px -8px rgba(56, 189, 248, 0.45);">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <span class="mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-200 font-bold">Weekly Photo Day · ${photoDayName}</span>
+                <h3 class="text-sm font-bold mt-1.5">Time for Your 3-Angle Body Check-In</h3>
+                <p class="text-xs text-slate-300 mt-0.5">Capture Front, Side, and Rear photos — this reminder stays until logged today.</p>
+              </div>
+              <button onclick="openPhotoSheet()" class="tactile-btn px-3.5 py-2 rounded-xl bg-sky-400/25 border border-sky-300/50 text-sky-100 text-xs font-bold shrink-0">Log Photos</button>
+            </div>
+          </div>
+        `;
+      }
+
       if (state.settings.needsPostWipeSetup) {
         html += `
-          <div class="glass-card p-3.5 mb-3.5 border-amber-400/40">
+          <div class="glass-card p-3.5 mb-3.5 border-amber-400/45">
             <div class="flex items-center justify-between gap-2">
-              <p class="text-xs text-amber-200"><strong class="font-semibold">Clean Slate Active:</strong> Review units, device, and rotation zones in Settings before logging.</p>
+              <p class="text-xs text-amber-200"><strong class="font-semibold">Clean Slate Active:</strong> Manually set your units, device, shelf-life days, photo day, and zones in Settings before logging.</p>
               <button onclick="activeTab='settings'; render();" class="tactile-btn px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-semibold shrink-0">Settings</button>
             </div>
           </div>
@@ -755,15 +1092,7 @@
         `;
       }
 
-      html += `
-        <div class="glass-card p-3.5 mb-4 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] uppercase tracking-wider text-slate-400">Next Injection Zone</span>
-            <p class="text-sm font-semibold mt-0.5">${nextZone.label}</p>
-          </div>
-          <span class="mono text-xs px-2.5 py-1 rounded-full bg-sky-400/15 text-sky-300 border border-sky-400/30">${nextZone.short}</span>
-        </div>
-      `;
+      html += renderRotationMapGraphic();
 
       if (scheduled.length === 0) {
         html += `
@@ -775,7 +1104,7 @@
         `;
       } else if (pending.length === 0) {
         html += `
-          <div class="glass-card p-6 text-center mb-3 border-emerald-400/40" style="box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.35), 0 0 34px -8px rgba(16, 185, 129, 0.45);">
+          <div class="glass-card p-6 text-center mb-3 border-emerald-400/45" style="box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.38), 0 0 36px -8px rgba(16, 185, 129, 0.48);">
             <div class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-emerald-400/20 text-emerald-300 text-lg mb-2">✓</div>
             <h2 class="text-lg font-bold text-emerald-200">All Caught Up</h2>
             <p class="text-xs text-slate-300 mt-1 tabular-nums">${completedTodayLogs.length} scheduled dose${completedTodayLogs.length === 1 ? "" : "s"} logged today. Next rotation ready: ${nextZone.label}.</p>
@@ -797,7 +1126,7 @@
                       <h3 class="font-bold text-base truncate">${comp.name}</h3>
                       <span class="mono text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200">${item.timeOfDay}</span>
                     </div>
-                    <p class="text-xs text-slate-300 mono mt-0.5 tabular-nums">${item.dose} ${item.units} · ${comp.route} · ${nextZone.short}</p>
+                    <p class="text-xs text-slate-300 mono mt-0.5 tabular-nums">${item.dose} ${item.units} · ${comp.route} · ${activeZone.short}</p>
                     ${vial ? `<p class="text-[11px] text-slate-400 mono tabular-nums">Vial left: ${vial.remainingMg} mg</p>` : ""}
                   </div>
                 </div>
@@ -863,70 +1192,36 @@
     }
 
     // =========================================================================
-    // 4. MY STACK TAB (-48h TO +72h CLEARANCE CURVE + PROTOCOLS + VIALS)
+    // 4. MY STACK TAB
     // =========================================================================
     function renderStackTab() {
-      const curveComp = getActivePhaseCompound();
-      const halfLife = curveComp.halfLifeH || 24;
-      const points = [];
-      for (let h = -48; h <= 72; h += 6) {
-        const effH = h + curveOffsetHours;
-        const level = effH <= 0 ? Math.max(8, 100 * Math.pow(0.5, Math.abs(effH) / Math.max(1, halfLife * 1.4))) : 100 * Math.pow(0.5, effH / Math.max(1, halfLife));
-        points.push({ h, level: Math.min(100, Math.max(0, level)) });
-      }
-
-      const svgW = 320;
-      const svgH = 92;
-      const pathD = points.map((pt, i) => {
-        const x = (i / (points.length - 1)) * (svgW - 16) + 8;
-        const y = svgH - 12 - (pt.level / 100) * (svgH - 24);
-        return `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
-      }).join(" ");
-
       let html = `
         <div class="flex items-center justify-between mb-4">
           <div>
-            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Pharmacokinetics & Inventory</p>
+            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Protocols & Vial Inventory</p>
             <h1 class="text-2xl font-bold tracking-tight">My Stack</h1>
           </div>
           <button onclick="openAddProtocolSheet()" class="tactile-btn glass-card px-3.5 py-2 text-xs font-semibold text-sky-300">+ Add Protocol</button>
-        </div>
-
-        <div class="glass-card p-4 mb-4">
-          <div class="flex items-center justify-between mb-2">
-            <div>
-              <span class="text-[11px] uppercase tracking-wider text-slate-400">Clearance Curve (-48h to +72h)</span>
-              <h3 class="text-sm font-bold">${curveComp.name} <span class="mono text-xs text-slate-400">t½ ${halfLife}h</span></h3>
-            </div>
-            <span class="mono text-xs px-2 py-0.5 rounded-full bg-white/10 tabular-nums">${curveOffsetHours >= 0 ? "+" : ""}${curveOffsetHours}h shift</span>
-          </div>
-          <div class="glass-well p-2">
-            <svg viewBox="0 0 ${svgW} ${svgH}" class="w-full h-24 overflow-visible">
-              <path d="${pathD}" fill="none" stroke="${curveComp.color}" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <input type="range" min="-24" max="24" step="2" value="${curveOffsetHours}" oninput="curveOffsetHours = Number(this.value); render();" class="w-full mt-2 accent-sky-400" />
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar mt-2">
-            ${CATALOG.slice(0, 12).map(c => `
-              <button onclick="selectedCurveCompoundId='${c.id}'; applyTheme(); render();" class="tactile-btn mono text-[11px] px-2.5 py-1 rounded-full shrink-0 ${curveComp.id === c.id ? "bg-sky-400/25 border border-sky-300/50 text-white" : "bg-white/5 text-slate-400"}">${c.abbr}</button>
-            `).join("")}
-          </div>
         </div>
 
         <h2 class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Active Protocols (${state.protocols.length})</h2>
         <div class="space-y-2.5 mb-5">
           ${state.protocols.length === 0 ? `<div class="glass-card p-4 text-xs text-slate-400">No protocols configured yet. Tap + Add Protocol above.</div>` : state.protocols.map(p => {
             const c = getCompound(p.compoundId);
+            const vial = state.vials.find(v => v.compoundId === p.compoundId);
             return `
-              <div class="glass-card p-3.5 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  ${renderSquatVialSVG(c, 46)}
-                  <div>
-                    <div class="font-bold text-sm">${c.name}</div>
-                    <div class="mono text-xs text-slate-300 tabular-nums">${p.dose} ${p.units} · ${p.schedule} · ${p.timeOfDay}</div>
+              <div class="glass-card p-3.5">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    ${renderSquatVialSVG(c, 46)}
+                    <div>
+                      <div class="font-bold text-sm">${c.name}</div>
+                      <div class="mono text-xs text-slate-300 tabular-nums">${p.dose} ${p.units} · ${p.schedule} · ${p.timeOfDay}</div>
+                    </div>
                   </div>
+                  <button onclick="deleteProtocol('${p.id}')" class="text-xs text-rose-300 px-2.5 py-1 rounded-lg bg-rose-500/15">Remove</button>
                 </div>
-                <button onclick="deleteProtocol('${p.id}')" class="text-xs text-rose-300 px-2.5 py-1 rounded-lg bg-rose-500/15">Remove</button>
+                ${renderDeliverySchematic(p.dose, p.units, vial)}
               </div>
             `;
           }).join("")}
@@ -959,13 +1254,13 @@
     }
 
     // =========================================================================
-    // 5. COMPENDIUM TAB (ALL 69 COMPOUNDS + 8 FILTERS + MONOGRAPH)
+    // 5. COMPENDIUM TAB (NO "PHASE 1" FILTER PILL)
     // =========================================================================
     function renderCompendiumTab() {
       const filtered = CATALOG.filter(item => {
         const matchesCat = compendiumCategory === "All" || item.category === compendiumCategory;
         const q = compendiumQuery.trim().toLowerCase();
-        const matchesQ = !q || item.name.toLowerCase().includes(q) || item.abbr.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        const matchesQ = !q || item.name.toLowerCase().includes(q) || item.abbr.toLowerCase().includes(q) || item.role.toLowerCase().includes(q) || item.context.toLowerCase().includes(q);
         return matchesCat && matchesQ;
       });
 
@@ -975,7 +1270,7 @@
           <h1 class="text-2xl font-bold tracking-tight">Compendium</h1>
         </div>
 
-        <input type="text" value="${escapeAttr(compendiumQuery)}" oninput="compendiumQuery = this.value; render();" placeholder="Search compound, abbreviation, or mechanism..." class="w-full glass-well px-3.5 py-2.5 text-sm text-white placeholder-slate-400 outline-none mb-3" />
+        <input type="text" value="${escapeAttr(compendiumQuery)}" oninput="compendiumQuery = this.value; render();" placeholder="Search compound, code (RT3, BPC), or goal..." class="w-full glass-well px-3.5 py-2.5 text-sm text-white placeholder-slate-400 outline-none mb-3" />
 
         <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3">
           ${CATEGORIES.map(cat => `
@@ -985,20 +1280,27 @@
 
         <p class="text-xs text-slate-400 mb-2.5 tabular-nums">Showing ${filtered.length} of ${CATALOG.length}</p>
 
-        <div class="space-y-2.5">
+        <div class="space-y-3">
           ${filtered.map(item => `
-            <div onclick="openCompoundSheet('${item.id}')" class="tactile-btn glass-card p-3.5 flex items-center justify-between gap-3 cursor-pointer">
-              <div class="flex items-center gap-3 min-w-0">
-                ${renderSquatVialSVG(item, 48)}
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2">
-                    <span class="font-bold text-sm truncate">${item.name}</span>
-                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300 shrink-0">${item.category}</span>
+            <div onclick="openCompoundSheet('${item.id}')" class="tactile-btn glass-card p-4 cursor-pointer">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  ${renderSquatVialSVG(item, 52)}
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-bold text-sm">${item.name}</span>
+                      <span class="mono text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200">${item.abbr}</span>
+                      <span class="text-[10px] px-2 py-0.5 rounded-full bg-sky-400/15 text-sky-200">${item.category}</span>
+                    </div>
+                    <p class="text-xs text-slate-200 mt-1 leading-snug">${item.role}</p>
                   </div>
-                  <p class="text-xs text-slate-400 truncate mt-0.5">${item.desc}</p>
                 </div>
+                <span class="text-slate-400 text-sm shrink-0">›</span>
               </div>
-              <span class="text-slate-400 text-sm">›</span>
+              <div class="glass-well px-3 py-2 mt-2.5 flex items-center justify-between text-[11px] text-slate-300 mono tabular-nums">
+                <span>${item.route} · Ref ${item.defaultDose} ${item.units}</span>
+                <span>${item.halfLifeH ? `t½ ~${item.halfLifeH}h` : "Diluent / Ref"}</span>
+              </div>
             </div>
           `).join("")}
         </div>
@@ -1006,15 +1308,110 @@
     }
 
     // =========================================================================
-    // 6. PROFILE TAB (WEIGHT TREND, MILESTONES & FRONT/SIDE/REAR PHOTOS)
+    // 6. PROFILE TAB (WEIGHT JOURNEY SVG GRAPH + LOGS + 3-ANGLE PHOTOS + MILESTONES)
     // =========================================================================
+    function renderWeightJourneyGraph(entries) {
+      if (!entries || entries.length === 0) {
+        return `<div class="glass-well p-4 mt-3 text-center text-xs text-slate-400">Log two or more weights to trace your trend line.</div>`;
+      }
+
+      const sorted = [...entries].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+      const vals = sorted.map(e => convertWeightVal(e.lbs));
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+      const pad = Math.max(0.5, (maxV - minV) * 0.22);
+      const yMin = minV - pad;
+      const yMax = maxV + pad;
+      const delta = vals[vals.length - 1] - vals[0];
+      const deltaSign = delta > 0 ? "+" : "";
+
+      const activeIdx = selectedWeightPointIdx !== null && selectedWeightPointIdx < sorted.length
+        ? selectedWeightPointIdx
+        : sorted.length - 1;
+      const activeEntry = sorted[activeIdx];
+      const activeVal = vals[activeIdx];
+
+      const w = 320;
+      const h = 112;
+      const leftPad = 14;
+      const rightPad = 14;
+      const topPad = 14;
+      const bottomPad = 20;
+      const plotW = w - leftPad - rightPad;
+      const plotH = h - topPad - bottomPad;
+
+      const coords = sorted.map((item, idx) => {
+        const x = sorted.length === 1
+          ? leftPad + plotW / 2
+          : leftPad + (idx / (sorted.length - 1)) * plotW;
+        const ratio = (vals[idx] - yMin) / Math.max(0.001, yMax - yMin);
+        const y = topPad + plotH - ratio * plotH;
+        return { x, y, val: vals[idx], item, idx };
+      });
+
+      const linePath = coords.map((pt, i) => `${i === 0 ? "M" : "L"} ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`).join(" ");
+      const areaPath = coords.length > 1
+        ? `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(topPad + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(topPad + plotH).toFixed(1)} Z`
+        : "";
+
+      const strokeHex = delta <= 0 ? "#34d399" : "#38bdf8";
+
+      return `
+        <div class="glass-well p-3 mt-3">
+          <div class="flex items-center justify-between text-[11px] mb-1.5">
+            <span class="font-semibold text-slate-200">Weight Journey</span>
+            <span class="mono font-bold tabular-nums ${delta <= 0 ? "text-emerald-300" : "text-sky-300"}">
+              ${sorted.length > 1 ? `${deltaSign}${delta.toFixed(1)} ${state.settings.unit} net` : `${activeVal.toFixed(1)} ${state.settings.unit}`}
+            </span>
+          </div>
+
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-28 overflow-visible" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="weightAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="${strokeHex}" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="${strokeHex}" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Horizontal Reference Guides -->
+            <line x1="${leftPad}" y1="${topPad}" x2="${w - rightPad}" y2="${topPad}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
+            <line x1="${leftPad}" y1="${topPad + plotH / 2}" x2="${w - rightPad}" y2="${topPad + plotH / 2}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" />
+            <line x1="${leftPad}" y1="${topPad + plotH}" x2="${w - rightPad}" y2="${topPad + plotH}" stroke="rgba(255,255,255,0.12)" />
+
+            <!-- Min / Max Labels -->
+            <text x="${leftPad}" y="${topPad - 3}" fill="rgba(148,163,184,0.8)" font-family="JetBrains Mono, monospace" font-size="8">${maxV.toFixed(1)}</text>
+            <text x="${leftPad}" y="${topPad + plotH + 11}" fill="rgba(148,163,184,0.8)" font-family="JetBrains Mono, monospace" font-size="8">${minV.toFixed(1)}</text>
+            <text x="${w - rightPad}" y="${topPad + plotH + 11}" text-anchor="end" fill="rgba(148,163,184,0.8)" font-family="JetBrains Mono, monospace" font-size="8">${new Date(sorted[sorted.length - 1].date).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</text>
+
+            ${areaPath ? `<path d="${areaPath}" fill="url(#weightAreaGrad)" />` : ""}
+            ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="${strokeHex}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />` : ""}
+
+            ${coords.map(pt => {
+              const isAct = pt.idx === activeIdx;
+              return `
+                <g onclick="selectedWeightPointIdx=${pt.idx}; render();" style="cursor:pointer">
+                  ${isAct ? `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="8" fill="${hexToRgba(strokeHex, 0.25)}" />` : ""}
+                  <circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${isAct ? 4.5 : 3.2}" fill="${isAct ? "#f8fafc" : strokeHex}" stroke="#0f172a" stroke-width="1.2" />
+                </g>
+              `;
+            }).join("")}
+          </svg>
+
+          <div class="flex items-center justify-between text-[11px] text-slate-300 mt-1 pt-1.5 border-t border-white/10 mono tabular-nums">
+            <span>${new Date(activeEntry.date).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })} · ${activeEntry.fasted ? "Fasted" : "Fed"}</span>
+            <span class="font-bold text-white">${activeVal.toFixed(1)} ${state.settings.unit}</span>
+          </div>
+        </div>
+      `;
+    }
+
     function renderProfileTab() {
       const filteredWeights = state.weights.filter(w => {
         if (weightFilter === "fasted") return w.fasted === true;
         if (weightFilter === "fed") return w.fasted === false;
         return true;
       });
-      const latestW = state.weights[state.weights.length - 1];
+      const latestW = filteredWeights[filteredWeights.length - 1] || state.weights[state.weights.length - 1];
 
       return `
         <div class="flex items-center justify-between mb-4">
@@ -1026,17 +1423,20 @@
         </div>
 
         <div class="glass-card p-4 mb-4">
-          <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center justify-between mb-1">
             <div>
               <span class="text-[11px] uppercase tracking-wider text-slate-400">Current Mass</span>
               <div class="text-2xl font-bold mono tabular-nums">${latestW ? formatWeight(latestW.lbs) : "—"}</div>
             </div>
             <div class="flex gap-1">
               ${["all", "fasted", "fed"].map(f => `
-                <button onclick="weightFilter='${f}'; render();" class="text-[11px] px-2.5 py-1 rounded-full capitalize ${weightFilter === f ? "bg-sky-400/25 text-white border border-sky-300/40" : "bg-white/5 text-slate-400"}">${f}</button>
+                <button onclick="weightFilter='${f}'; selectedWeightPointIdx=null; render();" class="text-[11px] px-2.5 py-1 rounded-full capitalize ${weightFilter === f ? "bg-sky-400/25 text-white border border-sky-300/40" : "bg-white/5 text-slate-400"}">${f}</button>
               `).join("")}
             </div>
           </div>
+
+          ${renderWeightJourneyGraph(filteredWeights)}
+
           <div class="space-y-1.5 mt-3">
             ${filteredWeights.length === 0 ? `<p class="text-xs text-slate-400">No weight entries logged.</p>` : filteredWeights.slice().reverse().map(w => `
               <div class="glass-well px-3 py-2 flex items-center justify-between text-xs mono tabular-nums">
@@ -1050,7 +1450,7 @@
 
         <div class="glass-card p-4 mb-4">
           <div class="flex items-center justify-between mb-2.5">
-            <h3 class="text-sm font-bold">3-Angle Body Photo Log (Front · Side · Rear)</h3>
+            <h3 class="text-sm font-bold">3-Angle Body Photos (Front · Side · Rear)</h3>
             <button onclick="openPhotoSheet()" class="tactile-btn text-xs font-semibold text-sky-300">+ Capture Set</button>
           </div>
           ${state.photoSessions.length === 0 ? `<p class="text-xs text-slate-400">No body photo sets recorded yet.</p>` : state.photoSessions.slice().reverse().map(ps => `
@@ -1089,7 +1489,7 @@
     }
 
     // =========================================================================
-    // 7. SETTINGS TAB (THEME, UNITS, DEVICE, SHELF LIFE, ZONES, WIPE & EXPORT)
+    // 7. SETTINGS TAB
     // =========================================================================
     function renderSettingsTab() {
       const usedBytes = new Blob([JSON.stringify(state)]).size;
@@ -1105,7 +1505,7 @@
             <div class="flex items-start justify-between gap-3">
               <div>
                 <h3 class="text-sm font-bold text-amber-200">Post-Wipe Setup Reminder</h3>
-                <p class="text-xs text-amber-100/90 mt-1">All demo data and previous settings were cleared. Configure your appearance, weight unit, syringe/pen device, shelf-life days, and injection zones below before logging.</p>
+                <p class="text-xs text-amber-100/90 mt-1">All demo data and previous settings were cleared. Configure your appearance, weight unit, syringe/pen device, shelf-life days, weekly photo day, and injection zones below before logging.</p>
               </div>
               <button onclick="state.settings.needsPostWipeSetup=false; saveState(); render();" class="text-xs text-amber-200 underline shrink-0">Dismiss</button>
             </div>
@@ -1138,6 +1538,15 @@
               <option value="u100-50" ${state.settings.device === "u100-50" ? "selected" : ""}>U-100 Syringe (0.5 mL / 50u)</option>
               <option value="u100-100" ${state.settings.device === "u100-100" ? "selected" : ""}>U-100 Syringe (1.0 mL / 100u)</option>
               <option value="pen-60" ${state.settings.device === "pen-60" ? "selected" : ""}>60-Unit Pen Cartridge</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold text-slate-300 block mb-1.5">Weekly Photo Check-In Day</label>
+            <select onchange="state.settings.photoDayOfWeek=Number(this.value); saveState(); render();" class="w-full glass-well px-3 py-2.5 text-xs font-semibold text-white bg-slate-900 outline-none">
+              ${WEEKDAYS.map((dayName, idx) => `
+                <option value="${idx}" ${Number(state.settings.photoDayOfWeek ?? 0) === idx ? "selected" : ""}>${dayName}</option>
+              `).join("")}
             </select>
           </div>
 
@@ -1198,9 +1607,10 @@
     }
 
     // =========================================================================
-    // 8. SHEETS: RESET EVERYTHING, 3-ANGLE PHOTO LOGGING, PROTOCOLS & MONOGRAPH
+    // 8. SHEETS: WIPE CONFIRMATION, 3-ANGLE PHOTO LOGGING, MONOGRAPH & FORMS
     // =========================================================================
     function openSheet(innerHtml) {
+      document.body.classList.add("modal-open");
       document.getElementById("sheetRoot").innerHTML = `
         <div class="sheet-backdrop" onclick="if(event.target===this) closeSheet()">
           <div class="sheet-panel" onclick="event.stopPropagation()">
@@ -1212,6 +1622,7 @@
     }
 
     function closeSheet() {
+      document.body.classList.remove("modal-open");
       document.getElementById("sheetRoot").innerHTML = "";
     }
 
@@ -1219,11 +1630,11 @@
       openSheet(`
         <h2 class="text-lg font-bold text-rose-200">Reset Everything & Start Fresh?</h2>
         <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-          This will permanently delete <strong class="text-white">all demo data</strong>, scheduled protocols, vials, dose logs, wellness check-ins, weight entries, body photos, milestones, and custom settings.
+          This will permanently clear <strong class="text-white">all demo data</strong>, scheduled protocols, vials, dose logs, check-ins, weight entries, body photos, milestones, and custom settings.
         </p>
         <div class="glass-well p-3 mt-3 border border-amber-400/35">
           <p class="text-xs text-amber-200 leading-relaxed">
-            <strong>Important:</strong> After the wipe completes, please manually input and review your preferences in <strong>Settings</strong> (weight unit, syringe/pen device, vial shelf-life days, and active injection zones) before you begin logging.
+            <strong>Important:</strong> After wiping, please manually enter and review your preferences in <strong>Settings</strong> (weight unit, syringe/pen device, vial shelf-life days, weekly photo day, and active injection zones) before you begin logging.
           </p>
         </div>
         <div class="flex gap-2.5 mt-4">
@@ -1271,7 +1682,7 @@
           <h2 class="text-lg font-bold">3-Angle Body Photo Check-In</h2>
           <span class="mono text-xs px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-200 tabular-nums">${count}/3 Captured</span>
         </div>
-        <p class="text-xs text-slate-400 mb-3">Please capture a <strong>Front Body</strong>, <strong>Side Body</strong>, and <strong>Rear Body</strong> photo for consistent visual tracking.</p>
+        <p class="text-xs text-slate-400 mb-3">Please provide a <strong>Front Body</strong>, <strong>Side Body</strong>, and <strong>Rear Body</strong> photo for consistent tracking.</p>
 
         <div class="grid grid-cols-3 gap-2.5 mb-3">
           ${anglesMeta.map(a => {
@@ -1321,11 +1732,7 @@
         id: "ps_" + Date.now(),
         date: new Date().toISOString(),
         note: draftPhotos.note.trim() || "3-Angle Check-In",
-        angles: {
-          front: draftPhotos.front,
-          side: draftPhotos.side,
-          rear: draftPhotos.rear
-        }
+        angles: { front: draftPhotos.front, side: draftPhotos.side, rear: draftPhotos.rear }
       });
       saveState();
       closeSheet();
@@ -1334,8 +1741,8 @@
 
     function openCompoundSheet(id) {
       const c = getCompound(id);
-      selectedCurveCompoundId = c.id;
-      applyTheme();
+      document.documentElement.style.setProperty("--phase-glow", hexToRgba(c.color, 0.28));
+      document.documentElement.style.setProperty("--phase-accent", c.color);
       const synHtml = (c.synergies || []).map(sid => {
         const sc = CATALOG.find(x => x.id === sid);
         if (!sc) return "";
@@ -1343,16 +1750,39 @@
       }).join("");
 
       openSheet(`
-        <div class="flex items-center gap-3 mb-3">
-          ${renderSquatVialSVG(c, 58)}
-          <div>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">${c.category}</span>
-            <h2 class="text-xl font-bold mt-1">${c.name}</h2>
-            <p class="mono text-xs text-slate-400 tabular-nums">Half-life: ${c.halfLifeH ? c.halfLifeH + "h" : "N/A"} · Route: ${c.route} · Ref Dose: ${c.defaultDose} ${c.units}</p>
+        <div class="flex flex-col items-center text-center mb-4">
+          <div class="p-3 rounded-3xl bg-white/5 border border-white/15 mb-2.5 shadow-lg">
+            ${renderSquatVialSVG(c, 96)}
+          </div>
+          <div class="flex items-center justify-center gap-1.5 flex-wrap">
+            <span class="mono text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200">${c.abbr}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-sky-400/15 text-sky-200">${c.category}</span>
+          </div>
+          <h2 class="text-xl font-bold mt-1.5">${c.name}</h2>
+          <p class="mono text-xs text-slate-400 tabular-nums mt-0.5">${c.route} · Ref ${c.defaultDose} ${c.units} · ${c.halfLifeH ? "t½ ~" + c.halfLifeH + "h" : "Diluent"}</p>
+        </div>
+
+        <div class="space-y-2.5 text-xs leading-relaxed mb-4">
+          <div class="glass-well p-3">
+            <div class="font-bold text-sky-300 mb-0.5">Overview & Mechanism</div>
+            <p class="text-slate-200">${c.role}</p>
+          </div>
+          <div class="glass-well p-3">
+            <div class="font-bold text-emerald-300 mb-0.5">Protocol & Dosing Context</div>
+            <p class="text-slate-200">${c.context}</p>
+          </div>
+          <div class="glass-well p-3">
+            <div class="font-bold text-indigo-300 mb-0.5">Half-Life & Kinetics</div>
+            <p class="text-slate-200">${c.dosingNotes}</p>
+          </div>
+          <div class="glass-well p-3">
+            <div class="font-bold text-amber-300 mb-0.5">Handling & Storage</div>
+            <p class="text-slate-200">${c.storageNotes}</p>
           </div>
         </div>
-        <p class="text-xs text-slate-200 leading-relaxed mb-3">${c.desc}</p>
-        ${synHtml ? `<div class="mb-4"><div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">Related / Synergistic</div><div class="flex flex-wrap gap-1.5">${synHtml}</div></div>` : ""}
+
+        ${synHtml ? `<div class="mb-4"><div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1.5">Synergistic Pairings</div><div class="flex flex-wrap gap-1.5">${synHtml}</div></div>` : ""}
+
         <div class="flex gap-2">
           <button onclick="quickAddCompoundToStack('${c.id}')" class="tactile-btn flex-1 py-2.5 rounded-xl bg-sky-400/25 border border-sky-300/50 text-sky-100 text-xs font-bold">+ Add to My Stack</button>
           <button onclick="closeSheet()" class="tactile-btn px-4 py-2.5 rounded-xl glass-well text-xs font-semibold">Close</button>
@@ -1362,15 +1792,7 @@
 
     function quickAddCompoundToStack(compoundId) {
       const c = getCompound(compoundId);
-      state.protocols.push({
-        id: "p_" + Date.now(),
-        compoundId: c.id,
-        dose: c.defaultDose,
-        units: c.units,
-        schedule: "Daily",
-        timeOfDay: "08:00",
-        active: true
-      });
+      state.protocols.push({ id: "p_" + Date.now(), compoundId: c.id, dose: c.defaultDose, units: c.units, schedule: "Daily", timeOfDay: "08:00", active: true });
       saveState();
       closeSheet();
       activeTab = "stack";
@@ -1398,12 +1820,15 @@
     }
 
     function submitNewProtocol() {
-      const compoundId = document.getElementById("np_comp").value;
-      const dose = parseFloat(document.getElementById("np_dose").value) || 1;
-      const units = document.getElementById("np_units").value.trim() || "mg";
-      const schedule = document.getElementById("np_sched").value.trim() || "Daily";
-      const timeOfDay = document.getElementById("np_time").value || "08:00";
-      state.protocols.push({ id: "p_" + Date.now(), compoundId, dose, units, schedule, timeOfDay, active: true });
+      state.protocols.push({
+        id: "p_" + Date.now(),
+        compoundId: document.getElementById("np_comp").value,
+        dose: parseFloat(document.getElementById("np_dose").value) || 1,
+        units: document.getElementById("np_units").value.trim() || "mg",
+        schedule: document.getElementById("np_sched").value.trim() || "Daily",
+        timeOfDay: document.getElementById("np_time").value || "08:00",
+        active: true
+      });
       saveState();
       closeSheet();
       render();
@@ -1486,12 +1911,8 @@
     function submitWeight() {
       const lbs = parseInputWeightToLbs(document.getElementById("wt_val").value);
       if (!lbs) return;
-      state.weights.push({
-        id: "w_" + Date.now(),
-        date: new Date().toISOString(),
-        lbs,
-        fasted: document.getElementById("wt_fasted").checked
-      });
+      state.weights.push({ id: "w_" + Date.now(), date: new Date().toISOString(), lbs, fasted: document.getElementById("wt_fasted").checked });
+      selectedWeightPointIdx = null;
       saveState();
       closeSheet();
       render();
@@ -1499,27 +1920,19 @@
 
     function toggleMilestone(id) {
       const m = state.milestones.find(x => x.id === id);
-      if (m) {
-        m.completed = !m.completed;
-        saveState();
-        render();
-      }
+      if (m) { m.completed = !m.completed; saveState(); render(); }
     }
 
     function toggleZone(zoneId) {
       const idx = state.settings.activeZones.indexOf(zoneId);
-      if (idx >= 0) {
-        if (state.settings.activeZones.length > 1) state.settings.activeZones.splice(idx, 1);
-      } else {
-        state.settings.activeZones.push(zoneId);
-      }
+      if (idx >= 0) { if (state.settings.activeZones.length > 1) state.settings.activeZones.splice(idx, 1); }
+      else { state.settings.activeZones.push(zoneId); }
       saveState();
       render();
     }
 
     function exportJsonBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      triggerDownload(blob, `peplog-backup-${todayKey()}.json`);
+      triggerDownload(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }), `peplog-backup-${todayKey()}.json`);
     }
 
     function exportCsvLogs() {
@@ -1528,8 +1941,7 @@
         const c = getCompound(l.compoundId);
         rows.push(`${l.id},"${l.timestamp}","${c.name}",${l.dose},${l.units},${l.zone}`);
       });
-      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
-      triggerDownload(blob, `peplog-doses-${todayKey()}.csv`);
+      triggerDownload(new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" }), `peplog-doses-${todayKey()}.csv`);
     }
 
     function importJsonBackup(ev) {
@@ -1544,9 +1956,7 @@
           saveState();
           applyTheme();
           render();
-        } catch (e) {
-          console.warn("Invalid JSON backup");
-        }
+        } catch (e) {}
       };
       reader.readAsText(file);
     }
@@ -1566,19 +1976,58 @@
       return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-    function escapeAttr(str) {
-      return escapeHtml(str);
-    }
+    function escapeAttr(str) { return escapeHtml(str); }
 
     // =========================================================================
     // 9. FLOATING DOCK & RENDER LOOP
     // =========================================================================
+    const DOCK_ICONS = {
+      today: `
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="3" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+          <circle cx="8.5" cy="14.5" r="1" fill="currentColor" stroke="none" />
+          <circle cx="12" cy="14.5" r="1" fill="currentColor" stroke="none" />
+          <circle cx="15.5" cy="14.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      `,
+      stack: `
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 3h6" />
+          <path d="M10 3v4.4l-4.2 8.2A3.2 3.2 0 0 0 8.6 20h6.8a3.2 3.2 0 0 0 2.8-4.4L14 7.4V3" />
+          <path d="M7.5 14.5h9" />
+        </svg>
+      `,
+      compendium: `
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          <line x1="9" y1="7" x2="16" y2="7" />
+          <line x1="9" y1="11" x2="14" y2="11" />
+        </svg>
+      `,
+      profile: `
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+        </svg>
+      `,
+      settings: `
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      `
+    };
+
     const TABS = [
-      { id: "today", label: "Today", icon: "✦" },
-      { id: "stack", label: "My Stack", icon: "◈" },
-      { id: "compendium", label: "Compendium", icon: "❖" },
-      { id: "profile", label: "Profile", icon: "◎" },
-      { id: "settings", label: "Settings", icon: "⚙" }
+      { id: "today", label: "Today", icon: DOCK_ICONS.today },
+      { id: "stack", label: "My Stack", icon: DOCK_ICONS.stack },
+      { id: "compendium", label: "Compendium", icon: DOCK_ICONS.compendium },
+      { id: "profile", label: "Profile", icon: DOCK_ICONS.profile },
+      { id: "settings", label: "Settings", icon: DOCK_ICONS.settings }
     ];
 
     function renderDock() {
@@ -1586,7 +2035,7 @@
       dock.classList.toggle("condensed", scrollCondensed);
       dock.innerHTML = TABS.map(t => `
         <button onclick="activeTab='${t.id}'; render();" class="dock-item ${activeTab === t.id ? "active" : ""}">
-          <span class="text-sm leading-none">${t.icon}</span>
+          <span class="flex items-center justify-center leading-none">${t.icon}</span>
           <span class="dock-label">${t.label}</span>
         </button>
       `).join("");
