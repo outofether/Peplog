@@ -14,22 +14,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS & LIQUID GLASS SYSTEM
+       1. DESIGN TOKENS & INTENSIFIED LIQUID GLASS SYSTEM
        ========================================================================= */
     :root {
       --bg-canvas: #07090e;
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
-      --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.048) 48%, rgba(15, 23, 42, 0.36) 100%);
-      --glass-card-border: rgba(255, 255, 255, 0.24);
-      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.38), inset 1px 0 0 rgba(255, 255, 255, 0.16);
-      --glass-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.68), 0 3px 12px rgba(0, 0, 0, 0.42);
-      --glass-well-bg: rgba(3, 6, 12, 0.64);
-      --glass-well-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      --dock-bg: linear-gradient(160deg, rgba(24, 30, 44, 0.80), rgba(8, 12, 20, 0.90));
-      --dock-border: rgba(255, 255, 255, 0.26);
-      --phase-glow: rgba(56, 189, 248, 0.26);
+      --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.052) 48%, rgba(15, 23, 42, 0.38) 100%);
+      --glass-card-border: rgba(255, 255, 255, 0.25);
+      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.40), inset 1px 0 0 rgba(255, 255, 255, 0.17);
+      --glass-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.72), 0 4px 14px rgba(0, 0, 0, 0.45);
+      --glass-well-bg: rgba(3, 6, 12, 0.66);
+      --glass-well-shadow: inset 0 2px 9px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      --dock-bg: linear-gradient(160deg, rgba(24, 30, 44, 0.82), rgba(8, 12, 20, 0.92));
+      --dock-border: rgba(255, 255, 255, 0.28);
+      --phase-glow: rgba(56, 189, 248, 0.28);
       --phase-accent: #38bdf8;
     }
 
@@ -38,14 +38,14 @@
       --text-primary: #0f172a;
       --text-secondary: #475569;
       --text-muted: #64748b;
-      --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.60) 55%, rgba(241, 245, 249, 0.74) 100%);
-      --glass-card-border: rgba(255, 255, 255, 0.92);
-      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 1px 0 0 rgba(255, 255, 255, 0.72);
-      --glass-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.15), 0 2px 8px rgba(15, 23, 42, 0.06);
-      --glass-well-bg: rgba(226, 232, 240, 0.68);
-      --glass-well-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      --dock-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.88), rgba(241, 245, 249, 0.94));
-      --dock-border: rgba(255, 255, 255, 0.94);
+      --glass-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.62) 55%, rgba(241, 245, 249, 0.76) 100%);
+      --glass-card-border: rgba(255, 255, 255, 0.94);
+      --glass-rim: inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 1px 0 0 rgba(255, 255, 255, 0.75);
+      --glass-shadow: 0 18px 38px -12px rgba(15, 23, 42, 0.16), 0 3px 10px rgba(15, 23, 42, 0.07);
+      --glass-well-bg: rgba(226, 232, 240, 0.70);
+      --glass-well-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+      --dock-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.90), rgba(241, 245, 249, 0.95));
+      --dock-border: rgba(255, 255, 255, 0.96);
     }
 
     * {
@@ -76,8 +76,8 @@
       overflow: hidden;
       background:
         radial-gradient(circle at 15% 10%, var(--phase-glow), transparent 48%),
-        radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.17), transparent 46%),
-        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.15), transparent 54%),
+        radial-gradient(circle at 86% 20%, rgba(168, 85, 247, 0.18), transparent 46%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.16), transparent 54%),
         var(--bg-canvas);
       transition: background 450ms ease;
     }
@@ -85,22 +85,22 @@
     .ambient-orb {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(72px);
-      opacity: 0.44;
+      filter: blur(74px);
+      opacity: 0.46;
       animation: drift 16s ease-in-out infinite alternate;
     }
 
     .orb-1 {
-      width: 330px;
-      height: 330px;
+      width: 340px;
+      height: 340px;
       top: -60px;
       left: -60px;
       background: var(--phase-accent);
     }
 
     .orb-2 {
-      width: 290px;
-      height: 290px;
+      width: 300px;
+      height: 300px;
       top: 26%;
       right: -80px;
       background: #a855f7;
@@ -108,8 +108,8 @@
     }
 
     .orb-3 {
-      width: 310px;
-      height: 310px;
+      width: 320px;
+      height: 320px;
       bottom: 8%;
       left: 12%;
       background: #10b981;
@@ -130,8 +130,8 @@
       height: calc(18px + env(safe-area-inset-top));
       z-index: 30;
       pointer-events: none;
-      backdrop-filter: blur(24px) saturate(195%);
-      -webkit-backdrop-filter: blur(24px) saturate(195%);
+      backdrop-filter: blur(26px) saturate(205%);
+      -webkit-backdrop-filter: blur(26px) saturate(205%);
       mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.96) 45%, rgba(0, 0, 0, 0));
       -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.96) 45%, rgba(0, 0, 0, 0));
     }
@@ -140,8 +140,8 @@
     .glass-card {
       position: relative;
       background: var(--glass-card-bg);
-      backdrop-filter: blur(36px) saturate(225%);
-      -webkit-backdrop-filter: blur(36px) saturate(225%);
+      backdrop-filter: blur(38px) saturate(230%);
+      -webkit-backdrop-filter: blur(38px) saturate(230%);
       border: 1px solid var(--glass-card-border);
       box-shadow: var(--glass-rim), var(--glass-shadow);
       border-radius: 24px;
@@ -154,14 +154,14 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 38%, transparent 72%);
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.04) 38%, transparent 74%);
     }
 
     .glass-well {
       background: var(--glass-well-bg);
-      backdrop-filter: blur(20px) saturate(175%);
-      -webkit-backdrop-filter: blur(20px) saturate(175%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       box-shadow: var(--glass-well-shadow);
       border-radius: 16px;
     }
@@ -207,13 +207,13 @@
       padding: 6px;
       border-radius: 9999px;
       background: var(--dock-bg);
-      backdrop-filter: blur(44px) saturate(240%);
-      -webkit-backdrop-filter: blur(44px) saturate(240%);
+      backdrop-filter: blur(46px) saturate(245%);
+      -webkit-backdrop-filter: blur(46px) saturate(245%);
       border: 1px solid var(--dock-border);
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
-        0 20px 45px -10px rgba(0, 0, 0, 0.75),
-        0 0 30px -6px var(--phase-glow);
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.40),
+        0 22px 48px -10px rgba(0, 0, 0, 0.78),
+        0 0 32px -6px var(--phase-glow);
       transition: height 280ms cubic-bezier(0.22, 1, 0.36, 1), padding 280ms cubic-bezier(0.22, 1, 0.36, 1), gap 280ms ease;
     }
 
@@ -260,8 +260,8 @@
 
     .dock-item.active {
       color: var(--text-primary);
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.08));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), 0 6px 16px rgba(0, 0, 0, 0.28);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.09));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.50), 0 6px 16px rgba(0, 0, 0, 0.28);
     }
 
     /* Slide-Up Glass Sheet */
@@ -269,9 +269,9 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(2, 5, 11, 0.65);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(2, 5, 11, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -286,11 +286,11 @@
       -webkit-overflow-scrolling: touch;
       border-top-left-radius: 28px;
       border-top-right-radius: 28px;
-      background: linear-gradient(165deg, rgba(22, 29, 44, 0.94), rgba(8, 12, 20, 0.97));
-      backdrop-filter: blur(44px) saturate(230%);
-      -webkit-backdrop-filter: blur(44px) saturate(230%);
+      background: linear-gradient(165deg, rgba(22, 29, 44, 0.95), rgba(8, 12, 20, 0.98));
+      backdrop-filter: blur(46px) saturate(235%);
+      -webkit-backdrop-filter: blur(46px) saturate(235%);
       border-top: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.36), 0 -20px 60px rgba(0, 0, 0, 0.78);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.38), 0 -20px 60px rgba(0, 0, 0, 0.78);
       padding: 10px 18px calc(28px + env(safe-area-inset-bottom));
       animation: sheetUp 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -301,7 +301,7 @@
     }
 
     html[data-theme="light"] .sheet-panel {
-      background: linear-gradient(165deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 249, 0.98));
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.98));
       border-top: 1px solid rgba(255, 255, 255, 0.96);
       box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 1), 0 -16px 44px rgba(15, 23, 42, 0.18);
     }
@@ -333,7 +333,7 @@
 
   <script>
     // =========================================================================
-    // 1. 69-COMPOUND CATALOG WITH RICH, CLEAR CLINICAL & PROTOCOL GUIDANCE
+    // 1. 69-COMPOUND CATALOG WITH CLEAR, SCROLLABLE MONOGRAPH GUIDANCE
     // =========================================================================
     const BASE_COMPOUNDS = [
       { id: "retatrutide", name: "Retatrutide", abbr: "RT3", category: "Phase 3", halfLifeH: 144, route: "SubQ", units: "mg", defaultDose: 2, defaultVialMg: 10, color: "#38bdf8", synergies: ["tirzepatide", "cagrilintide", "bpc-157"],
@@ -674,16 +674,19 @@
 
     const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const CATEGORIES = ["All", "FDA Approved", "Phase 3", "Phase 2", "Research", "Blends", "Diluent"];
+    const SCHEDULE_PRESETS = ["Daily", "Every Other Day", "Every 3 Days", "Every 5 Days", "Weekly"];
+    const VIAL_SIZE_PRESETS = [2, 5, 10, 15, 20, 30, 50, 70, 100, 500];
+    const DILUENT_PRESETS = [1.0, 2.0, 2.5, 3.0];
 
-    const STORAGE_KEY = "peplog_state_v5";
-    const WIPED_FLAG_KEY = "peplog_wiped_v5";
+    const STORAGE_KEY = "peplog_state_v6";
+    const WIPED_FLAG_KEY = "peplog_wiped_v6";
 
     const DEFAULT_SETTINGS = {
       theme: "dark",
       unit: "lbs",
       device: "u100-100",
       shelfLifeDays: 28,
-      photoDayOfWeek: 0, // 0 = Sunday .. 6 = Saturday
+      photoDayOfWeek: 0,
       activeZones: ZONES.map(z => z.id),
       needsPostWipeSetup: false
     };
@@ -698,14 +701,14 @@
       return {
         settings: { ...DEFAULT_SETTINGS },
         protocols: [
-          { id: "p1", compoundId: "retatrutide", dose: 2, units: "mg", schedule: "Every 5 Days", timeOfDay: "08:00", active: true },
-          { id: "p2", compoundId: "bpc-157", dose: 500, units: "mcg", schedule: "Daily", timeOfDay: "08:30", active: true },
-          { id: "p3", compoundId: "ghk-cu", dose: 2, units: "mg", schedule: "Daily", timeOfDay: "21:00", active: true }
+          { id: "p1", compoundId: "retatrutide", dose: 2, units: "mg", schedule: "Every 5 Days", timeOfDay: "08:00", active: true, vialId: "v1" },
+          { id: "p2", compoundId: "bpc-157", dose: 500, units: "mcg", schedule: "Daily", timeOfDay: "08:30", active: true, vialId: "v2" },
+          { id: "p3", compoundId: "ghk-cu", dose: 2, units: "mg", schedule: "Daily", timeOfDay: "21:00", active: true, vialId: "v3" }
         ],
         vials: [
-          { id: "v1", compoundId: "retatrutide", totalMg: 10, remainingMg: 6, bacMl: 2, reconDate: daysAgoIso(11), label: "Vial A" },
-          { id: "v2", compoundId: "bpc-157", totalMg: 10, remainingMg: 7.5, bacMl: 2, reconDate: daysAgoIso(5), label: "Vial B" },
-          { id: "v3", compoundId: "ghk-cu", totalMg: 50, remainingMg: 36, bacMl: 2.5, reconDate: daysAgoIso(29), label: "Vial C" }
+          { id: "v1", compoundId: "retatrutide", vialCapacityMl: 3, totalMg: 10, remainingMg: 6, bacMl: 2, reconDate: daysAgoIso(11), label: "10mg / 3mL Vial A" },
+          { id: "v2", compoundId: "bpc-157", vialCapacityMl: 3, totalMg: 10, remainingMg: 7.5, bacMl: 2, reconDate: daysAgoIso(5), label: "10mg / 3mL Vial B" },
+          { id: "v3", compoundId: "ghk-cu", vialCapacityMl: 3, totalMg: 50, remainingMg: 36, bacMl: 2.5, reconDate: daysAgoIso(29), label: "50mg / 3mL Vial C" }
         ],
         doseLogs: [
           { id: "l1", compoundId: "bpc-157", dose: 500, units: "mcg", zone: "left-abdomen", timestamp: new Date(Date.now() - 4 * 3600000).toISOString(), dayKey: todayKey() }
@@ -787,7 +790,7 @@
       }
       document.documentElement.setAttribute("data-theme", resolved);
       const activeComp = state.protocols[0] ? getCompound(state.protocols[0].compoundId) : CATALOG[0];
-      document.documentElement.style.setProperty("--phase-glow", hexToRgba(activeComp.color, 0.26));
+      document.documentElement.style.setProperty("--phase-glow", hexToRgba(activeComp.color, 0.28));
       document.documentElement.style.setProperty("--phase-accent", activeComp.color);
     }
 
@@ -833,6 +836,17 @@
       return todayWeekday === targetWeekday && !hasPhotoSetLoggedToday();
     }
 
+    function findLinkedVialForProtocol(protocol) {
+      if (protocol.vialId) {
+        const match = state.vials.find(v => v.id === protocol.vialId);
+        if (match) return match;
+      }
+      return state.vials.find(v => v.compoundId === protocol.compoundId && v.remainingMg > 0) || state.vials.find(v => v.compoundId === protocol.compoundId) || null;
+    }
+
+    // =========================================================================
+    // 2. 6-ZONE ROTATION MAP, 2D SQUAT 3 mL VIAL & NEEDLE-SIDE SYRINGE / PEN
+    // =========================================================================
     function renderRotationMapGraphic() {
       const recommended = getNextRotationZone();
       const activeZone = getActiveTodayZone();
@@ -902,10 +916,7 @@
       `;
     }
 
-    // =========================================================================
-    // 2. 2D SQUAT 3 mL VIAL & NEEDLE-SIDE SYRINGE / PEN BARREL SCHEMATICS
-    // =========================================================================
-    function renderSquatVialSVG(compound, size = 56) {
+    function renderSquatVialSVG(compound, size = 56, vialCapMl = 3) {
       const c = compound.color || "#38bdf8";
       return `
         <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
@@ -914,18 +925,30 @@
           <rect x="11" y="17" width="42" height="39" rx="10" fill="${hexToRgba(c, 0.24)}" stroke="${hexToRgba(c, 0.78)}" stroke-width="1.6"/>
           <rect x="13" y="25" width="38" height="22" rx="4" fill="rgba(248, 250, 252, 0.94)"/>
           <line x1="13" y1="25" x2="51" y2="25" stroke="${c}" stroke-width="2.2"/>
-          <text x="32" y="39" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-weight="700" font-size="9.5" letter-spacing="0.4">${compound.abbr}</text>
+          <text x="32" y="37.5" text-anchor="middle" fill="#0f172a" font-family="JetBrains Mono, monospace" font-weight="700" font-size="9.5" letter-spacing="0.4">${compound.abbr}</text>
+          <text x="32" y="45" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-weight="600" font-size="6.2">${vialCapMl} mL</text>
           <path d="M16 20 V51" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round"/>
         </svg>
       `;
     }
 
-    function renderDeliverySchematic(doseValue, units, vial) {
-      const device = state.settings.device;
-      const doseMg = units === "mcg" ? doseValue / 1000 : units === "IU" ? doseValue / 100 : doseValue;
-      const concMgPerMl = vial && vial.bacMl > 0 ? vial.totalMg / vial.bacMl : 5;
+    function computeDrawInfo(doseValue, units, totalMg, bacMl) {
+      const safeDose = Math.max(0, Number(doseValue) || 0);
+      const safeTotalMg = Math.max(0.001, Number(totalMg) || 10);
+      const safeBacMl = Math.max(0.1, Number(bacMl) || 2);
+      const doseMg = units === "mcg" ? safeDose / 1000 : units === "IU" ? safeDose / 100 : safeDose;
+      const concMgPerMl = safeTotalMg / safeBacMl;
       const mlNeeded = concMgPerMl > 0 ? doseMg / concMgPerMl : 0.1;
       const u100Units = Math.max(1, Math.round(mlNeeded * 100));
+      const mcgPer10Units = (concMgPerMl * 1000) * 0.1;
+      return { doseMg, concMgPerMl, mlNeeded, u100Units, mcgPer10Units };
+    }
+
+    function renderDeliverySchematic(doseValue, units, vial) {
+      const device = state.settings.device;
+      const totalMg = vial && vial.totalMg > 0 ? vial.totalMg : 10;
+      const bacMl = vial && vial.bacMl > 0 ? vial.bacMl : 2;
+      const { mlNeeded, u100Units } = computeDrawInfo(doseValue, units, totalMg, bacMl);
 
       const maxUnits = device === "u100-30" ? 30 : device === "u100-50" ? 50 : device === "pen-60" ? 60 : 100;
       const fillPct = Math.min(100, Math.max(4, (u100Units / maxUnits) * 100));
@@ -998,7 +1021,8 @@
           timestamp: new Date().toISOString(),
           dayKey: todayKey()
         });
-        const vial = state.vials.find(v => v.compoundId === compoundId && v.remainingMg > 0);
+        const proto = state.protocols.find(p => p.id === protocolId);
+        const vial = (proto ? findLinkedVialForProtocol(proto) : null) || state.vials.find(v => v.compoundId === compoundId && v.remainingMg > 0);
         if (vial) {
           const mgUsed = units === "mcg" ? dose / 1000 : units === "IU" ? dose / 100 : dose;
           vial.remainingMg = Math.max(0, Number((vial.remainingMg - mgUsed).toFixed(3)));
@@ -1059,7 +1083,7 @@
 
       if (photoReminderDue) {
         html += `
-          <div class="glass-card p-4 mb-4 border-sky-400/50" style="box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.4), 0 0 28px -8px rgba(56, 189, 248, 0.45);">
+          <div class="glass-card p-4 mb-4 border-sky-400/50" style="box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.42), 0 0 30px -8px rgba(56, 189, 248, 0.48);">
             <div class="flex items-center justify-between gap-3">
               <div>
                 <span class="mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-400/20 text-sky-200 font-bold">Weekly Photo Day · ${photoDayName}</span>
@@ -1104,7 +1128,7 @@
         `;
       } else if (pending.length === 0) {
         html += `
-          <div class="glass-card p-6 text-center mb-3 border-emerald-400/45" style="box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.38), 0 0 36px -8px rgba(16, 185, 129, 0.48);">
+          <div class="glass-card p-6 text-center mb-3 border-emerald-400/45" style="box-shadow: inset 0 1.5px 0 rgba(255,255,255,0.40), 0 0 38px -8px rgba(16, 185, 129, 0.50);">
             <div class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-emerald-400/20 text-emerald-300 text-lg mb-2">✓</div>
             <h2 class="text-lg font-bold text-emerald-200">All Caught Up</h2>
             <p class="text-xs text-slate-300 mt-1 tabular-nums">${completedTodayLogs.length} scheduled dose${completedTodayLogs.length === 1 ? "" : "s"} logged today. Next rotation ready: ${nextZone.label}.</p>
@@ -1114,20 +1138,20 @@
         html += `<div class="space-y-3 mb-3">`;
         pending.forEach(item => {
           const comp = getCompound(item.compoundId);
-          const vial = state.vials.find(v => v.compoundId === item.compoundId);
+          const vial = findLinkedVialForProtocol(item);
           const keyId = item.id || item.compoundId;
           html += `
             <div id="dose-card-${keyId}" class="glass-card p-4">
               <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
-                  ${renderSquatVialSVG(comp, 54)}
+                  ${renderSquatVialSVG(comp, 54, vial ? (vial.vialCapacityMl || 3) : 3)}
                   <div class="min-w-0">
                     <div class="flex items-center gap-2">
                       <h3 class="font-bold text-base truncate">${comp.name}</h3>
                       <span class="mono text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200">${item.timeOfDay}</span>
                     </div>
                     <p class="text-xs text-slate-300 mono mt-0.5 tabular-nums">${item.dose} ${item.units} · ${comp.route} · ${activeZone.short}</p>
-                    ${vial ? `<p class="text-[11px] text-slate-400 mono tabular-nums">Vial left: ${vial.remainingMg} mg</p>` : ""}
+                    ${vial ? `<p class="text-[11px] text-slate-400 mono tabular-nums">Vial left: ${vial.remainingMg} / ${vial.totalMg} mg (${vial.vialCapacityMl || 3} mL vial)</p>` : ""}
                   </div>
                 </div>
                 <button onclick="handleLogDose('${item.id}', '${item.compoundId}', ${item.dose}, '${item.units}')" class="tactile-btn px-3.5 py-2 rounded-xl bg-sky-400/25 hover:bg-sky-400/35 border border-sky-300/45 text-sky-100 text-xs font-bold shrink-0">
@@ -1192,34 +1216,50 @@
     }
 
     // =========================================================================
-    // 4. MY STACK TAB
+    // 4. MY STACK TAB (GUIDED PROTOCOLS & RECONSTITUTION INVENTORY + EDITING)
     // =========================================================================
     function renderStackTab() {
       let html = `
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center justify-between gap-2 mb-4">
           <div>
-            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Protocols & Vial Inventory</p>
+            <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Protocols & 3 mL Vial Inventory</p>
             <h1 class="text-2xl font-bold tracking-tight">My Stack</h1>
           </div>
-          <button onclick="openAddProtocolSheet()" class="tactile-btn glass-card px-3.5 py-2 text-xs font-semibold text-sky-300">+ Add Protocol</button>
+          <div class="flex items-center gap-2">
+            <button onclick="openVialEditorSheet(null)" class="tactile-btn glass-card px-3 py-2 text-xs font-semibold text-emerald-300">+ Reconstitute</button>
+            <button onclick="openProtocolEditorSheet(null)" class="tactile-btn glass-card px-3 py-2 text-xs font-semibold text-sky-300">+ Protocol</button>
+          </div>
         </div>
 
-        <h2 class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Active Protocols (${state.protocols.length})</h2>
-        <div class="space-y-2.5 mb-5">
-          ${state.protocols.length === 0 ? `<div class="glass-card p-4 text-xs text-slate-400">No protocols configured yet. Tap + Add Protocol above.</div>` : state.protocols.map(p => {
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Active Protocols (${state.protocols.length})</h2>
+          <span class="text-[11px] text-slate-400">Tap a protocol to edit</span>
+        </div>
+        <div class="space-y-3 mb-5">
+          ${state.protocols.length === 0 ? `
+            <div class="glass-card p-5 text-center">
+              <p class="text-sm font-semibold">No Protocols Yet</p>
+              <p class="text-xs text-slate-400 mt-1">Start with a guided protocol setup using suggested dosing, frequency presets, and needle-side draw previews.</p>
+              <button onclick="openProtocolEditorSheet(null)" class="tactile-btn mt-3 px-4 py-2 rounded-xl bg-sky-400/20 border border-sky-300/45 text-sky-200 text-xs font-bold">Guided Protocol Setup</button>
+            </div>
+          ` : state.protocols.map(p => {
             const c = getCompound(p.compoundId);
-            const vial = state.vials.find(v => v.compoundId === p.compoundId);
+            const vial = findLinkedVialForProtocol(p);
             return `
-              <div class="glass-card p-3.5">
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-3">
-                    ${renderSquatVialSVG(c, 46)}
-                    <div>
-                      <div class="font-bold text-sm">${c.name}</div>
-                      <div class="mono text-xs text-slate-300 tabular-nums">${p.dose} ${p.units} · ${p.schedule} · ${p.timeOfDay}</div>
+              <div onclick="openProtocolEditorSheet('${p.id}')" class="tactile-btn glass-card p-4 cursor-pointer">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-3 min-w-0">
+                    ${renderSquatVialSVG(c, 48, vial ? (vial.vialCapacityMl || 3) : 3)}
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-bold text-sm truncate">${c.name}</span>
+                        <span class="mono text-[10px] px-2 py-0.5 rounded-full ${p.active ? "bg-emerald-400/15 text-emerald-300" : "bg-slate-500/20 text-slate-400"}">${p.active ? "ACTIVE" : "PAUSED"}</span>
+                      </div>
+                      <div class="mono text-xs text-slate-300 tabular-nums mt-0.5">${p.dose} ${p.units} · ${p.schedule} · ${p.timeOfDay}</div>
+                      <div class="text-[11px] text-slate-400 mt-0.5 truncate">${vial ? `Linked: ${vial.label || c.abbr} (${vial.totalMg} mg in ${vial.vialCapacityMl || 3} mL vial · ${vial.remainingMg} mg left)` : "No linked vial — uses reference concentration"}</div>
                     </div>
                   </div>
-                  <button onclick="deleteProtocol('${p.id}')" class="text-xs text-rose-300 px-2.5 py-1 rounded-lg bg-rose-500/15">Remove</button>
+                  <span class="text-xs font-semibold text-sky-300 shrink-0">Edit ›</span>
                 </div>
                 ${renderDeliverySchematic(p.dose, p.units, vial)}
               </div>
@@ -1228,23 +1268,44 @@
         </div>
 
         <div class="flex items-center justify-between mb-2">
-          <h2 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Vial Inventory (${state.vials.length})</h2>
-          <button onclick="openAddVialSheet()" class="tactile-btn text-xs font-semibold text-emerald-300">+ Reconstitute Vial</button>
+          <h2 class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Reconstituted Vials (${state.vials.length})</h2>
+          <span class="text-[11px] text-slate-400">Tap a vial to edit or refill</span>
         </div>
         <div class="space-y-2.5">
-          ${state.vials.length === 0 ? `<div class="glass-card p-4 text-xs text-slate-400">No vials tracked yet.</div>` : state.vials.map(v => {
+          ${state.vials.length === 0 ? `
+            <div class="glass-card p-5 text-center">
+              <p class="text-sm font-semibold">No Vials in Inventory</p>
+              <p class="text-xs text-slate-400 mt-1">Select your vial strength (e.g., 5 mg or 10 mg in a 3 mL vial) and BAC water volume to calculate exact draw units.</p>
+              <button onclick="openVialEditorSheet(null)" class="tactile-btn mt-3 px-4 py-2 rounded-xl bg-emerald-400/20 border border-emerald-300/45 text-emerald-200 text-xs font-bold">Guided Reconstitution</button>
+            </div>
+          ` : state.vials.map(v => {
             const c = getCompound(v.compoundId);
             const daysOld = Math.max(0, Math.floor((Date.now() - new Date(v.reconDate).getTime()) / 86400000));
+            const capMl = v.vialCapacityMl || 3;
+            const concMgMl = v.bacMl > 0 ? (v.totalMg / v.bacMl) : 0;
+            const pctLeft = v.totalMg > 0 ? Math.max(0, Math.min(100, (v.remainingMg / v.totalMg) * 100)) : 0;
             return `
-              <div class="glass-card p-3.5 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  ${renderSquatVialSVG(c, 46)}
-                  <div>
-                    <div class="font-bold text-sm">${c.name} <span class="text-xs text-slate-400 font-normal">(${v.label || "Vial"})</span></div>
-                    <div class="mono text-xs text-slate-300 tabular-nums">${v.remainingMg} / ${v.totalMg} mg · ${v.bacMl} mL BAC</div>
+              <div onclick="openVialEditorSheet('${v.id}')" class="tactile-btn glass-card p-3.5 cursor-pointer">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    ${renderSquatVialSVG(c, 50, capMl)}
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-bold text-sm truncate">${c.name}</span>
+                        <span class="mono text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200">${capMl} mL Vial</span>
+                      </div>
+                      <div class="text-xs text-slate-300 truncate">${escapeHtml(v.label || "Standard Vial")}</div>
+                      <div class="mono text-xs text-slate-200 tabular-nums mt-0.5">${v.remainingMg} / ${v.totalMg} mg left · ${v.bacMl} mL BAC (${concMgMl.toFixed(2)} mg/mL)</div>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="mono text-xs px-2.5 py-1 rounded-full tabular-nums block ${daysOld >= state.settings.shelfLifeDays ? "bg-amber-400/20 text-amber-200" : "bg-white/10 text-slate-200"}">Day ${daysOld}/${state.settings.shelfLifeDays}</span>
+                    <span class="text-[11px] font-semibold text-emerald-300 mt-1 inline-block">Edit ›</span>
                   </div>
                 </div>
-                <span class="mono text-xs px-2.5 py-1 rounded-full tabular-nums ${daysOld >= state.settings.shelfLifeDays ? "bg-amber-400/20 text-amber-200" : "bg-white/10 text-slate-200"}">Day ${daysOld} / ${state.settings.shelfLifeDays}</span>
+                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden mt-2.5">
+                  <div style="width:${pctLeft.toFixed(0)}%; background:${c.color}" class="h-full rounded-full transition-all duration-300"></div>
+                </div>
               </div>
             `;
           }).join("")}
@@ -1254,7 +1315,7 @@
     }
 
     // =========================================================================
-    // 5. COMPENDIUM TAB (NO "PHASE 1" FILTER PILL)
+    // 5. COMPENDIUM TAB (NO "PHASE 1" PILL + ENLARGED TOP-CENTERED VIAL SHEET)
     // =========================================================================
     function renderCompendiumTab() {
       const filtered = CATALOG.filter(item => {
@@ -1285,7 +1346,7 @@
             <div onclick="openCompoundSheet('${item.id}')" class="tactile-btn glass-card p-4 cursor-pointer">
               <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
-                  ${renderSquatVialSVG(item, 52)}
+                  ${renderSquatVialSVG(item, 52, 3)}
                   <div class="min-w-0">
                     <div class="flex items-center gap-2 flex-wrap">
                       <span class="font-bold text-sm">${item.name}</span>
@@ -1308,11 +1369,11 @@
     }
 
     // =========================================================================
-    // 6. PROFILE TAB (WEIGHT JOURNEY SVG GRAPH + LOGS + 3-ANGLE PHOTOS + MILESTONES)
+    // 6. PROFILE TAB (WEIGHT JOURNEY GRAPH + 3-ANGLE PHOTOS + MILESTONES)
     // =========================================================================
     function renderWeightJourneyGraph(entries) {
       if (!entries || entries.length === 0) {
-        return `<div class="glass-well p-4 mt-3 text-center text-xs text-slate-400">Log two or more weights to trace your trend line.</div>`;
+        return `<div class="glass-well p-4 mt-3 text-center text-xs text-slate-400">Log weight entries to trace your journey curve.</div>`;
       }
 
       const sorted = [...entries].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
@@ -1341,9 +1402,7 @@
       const plotH = h - topPad - bottomPad;
 
       const coords = sorted.map((item, idx) => {
-        const x = sorted.length === 1
-          ? leftPad + plotW / 2
-          : leftPad + (idx / (sorted.length - 1)) * plotW;
+        const x = sorted.length === 1 ? leftPad + plotW / 2 : leftPad + (idx / (sorted.length - 1)) * plotW;
         const ratio = (vals[idx] - yMin) / Math.max(0.001, yMax - yMin);
         const y = topPad + plotH - ratio * plotH;
         return { x, y, val: vals[idx], item, idx };
@@ -1353,7 +1412,6 @@
       const areaPath = coords.length > 1
         ? `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(topPad + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(topPad + plotH).toFixed(1)} Z`
         : "";
-
       const strokeHex = delta <= 0 ? "#34d399" : "#38bdf8";
 
       return `
@@ -1372,20 +1430,14 @@
                 <stop offset="100%" stop-color="${strokeHex}" stop-opacity="0.0" />
               </linearGradient>
             </defs>
-
-            <!-- Horizontal Reference Guides -->
             <line x1="${leftPad}" y1="${topPad}" x2="${w - rightPad}" y2="${topPad}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3" />
             <line x1="${leftPad}" y1="${topPad + plotH / 2}" x2="${w - rightPad}" y2="${topPad + plotH / 2}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" />
             <line x1="${leftPad}" y1="${topPad + plotH}" x2="${w - rightPad}" y2="${topPad + plotH}" stroke="rgba(255,255,255,0.12)" />
-
-            <!-- Min / Max Labels -->
             <text x="${leftPad}" y="${topPad - 3}" fill="rgba(148,163,184,0.8)" font-family="JetBrains Mono, monospace" font-size="8">${maxV.toFixed(1)}</text>
             <text x="${leftPad}" y="${topPad + plotH + 11}" fill="rgba(148,163,184,0.8)" font-family="JetBrains Mono, monospace" font-size="8">${minV.toFixed(1)}</text>
             <text x="${w - rightPad}" y="${topPad + plotH + 11}" text-anchor="end" fill="rgba(148,163,184,0.8)" font-family="JetBrains Mono, monospace" font-size="8">${new Date(sorted[sorted.length - 1].date).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</text>
-
             ${areaPath ? `<path d="${areaPath}" fill="url(#weightAreaGrad)" />` : ""}
             ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="${strokeHex}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />` : ""}
-
             ${coords.map(pt => {
               const isAct = pt.idx === activeIdx;
               return `
@@ -1607,7 +1659,7 @@
     }
 
     // =========================================================================
-    // 8. SHEETS: WIPE CONFIRMATION, 3-ANGLE PHOTO LOGGING, MONOGRAPH & FORMS
+    // 8. GUIDED PROTOCOL & RECONSTITUTION SHEETS (WITH EDITING) + OTHER SHEETS
     // =========================================================================
     function openSheet(innerHtml) {
       document.body.classList.add("modal-open");
@@ -1624,6 +1676,357 @@
     function closeSheet() {
       document.body.classList.remove("modal-open");
       document.getElementById("sheetRoot").innerHTML = "";
+    }
+
+    let draftProtocol = null;
+
+    function openProtocolEditorSheet(protocolId) {
+      if (protocolId) {
+        const existing = state.protocols.find(p => p.id === protocolId);
+        if (existing) {
+          draftProtocol = { ...existing };
+        }
+      }
+      if (!draftProtocol) {
+        const firstComp = CATALOG[0];
+        const matchingVial = state.vials.find(v => v.compoundId === firstComp.id);
+        draftProtocol = {
+          id: null,
+          compoundId: firstComp.id,
+          dose: firstComp.defaultDose,
+          units: firstComp.units,
+          schedule: "Daily",
+          timeOfDay: "08:00",
+          active: true,
+          vialId: matchingVial ? matchingVial.id : ""
+        };
+      }
+      renderProtocolEditorContent();
+    }
+
+    function onProtocolCompoundChanged(newCompoundId) {
+      const c = getCompound(newCompoundId);
+      const matchingVial = state.vials.find(v => v.compoundId === c.id && v.remainingMg > 0) || state.vials.find(v => v.compoundId === c.id);
+      draftProtocol.compoundId = c.id;
+      draftProtocol.dose = c.defaultDose;
+      draftProtocol.units = c.units;
+      draftProtocol.vialId = matchingVial ? matchingVial.id : "";
+      renderProtocolEditorContent();
+    }
+
+    function renderProtocolEditorContent() {
+      const c = getCompound(draftProtocol.compoundId);
+      const isEditing = !!draftProtocol.id;
+      const linkedVial = state.vials.find(v => v.id === draftProtocol.vialId) || null;
+      const availableVials = state.vials.filter(v => v.compoundId === c.id);
+
+      openSheet(`
+        <div class="flex items-center justify-between mb-1">
+          <h2 class="text-lg font-bold">${isEditing ? "Edit Protocol" : "Guided Protocol Setup"}</h2>
+          <span class="mono text-[11px] px-2.5 py-0.5 rounded-full bg-sky-400/20 text-sky-200">${c.route} · Ref ${c.defaultDose} ${c.units}</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">Step through compound selection, dosing cadence, vial link, and needle-side syringe readout.</p>
+
+        <div class="space-y-3">
+          <div class="glass-well p-3">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-sky-300 block mb-1">1. Compound & Reference Dose</label>
+            <select onchange="onProtocolCompoundChanged(this.value)" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-xs text-white outline-none">
+              ${CATALOG.map(item => `<option value="${item.id}" ${item.id === c.id ? "selected" : ""}>${item.name} (${item.abbr} · ${item.route})</option>`).join("")}
+            </select>
+            <div class="flex items-center justify-between text-[11px] text-slate-300 mt-2">
+              <span>Suggested ref: <strong class="mono text-white">${c.defaultDose} ${c.units}</strong> (${c.halfLifeH ? `t½ ~${c.halfLifeH}h` : "Diluent"})</span>
+              <button type="button" onclick="draftProtocol.dose=${c.defaultDose}; draftProtocol.units='${c.units}'; renderProtocolEditorContent();" class="text-sky-300 font-semibold underline">Use Ref Dose</button>
+            </div>
+          </div>
+
+          <div class="glass-well p-3">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 block mb-1.5">2. Dose Amount & Schedule</label>
+            <div class="grid grid-cols-2 gap-2 mb-2.5">
+              <div>
+                <span class="text-[11px] text-slate-400 block mb-1">Dose Value</span>
+                <input type="number" step="any" value="${draftProtocol.dose}" oninput="draftProtocol.dose=parseFloat(this.value)||0; updateProtocolPreviewOnly();" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-xs mono text-white outline-none" />
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-400 block mb-1">Units (mg / mcg / IU)</span>
+                <input type="text" value="${escapeAttr(draftProtocol.units)}" oninput="draftProtocol.units=this.value.trim()||'mg'; updateProtocolPreviewOnly();" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-xs mono text-white outline-none" />
+              </div>
+            </div>
+
+            <span class="text-[11px] text-slate-400 block mb-1">Frequency Preset</span>
+            <div class="flex flex-wrap gap-1.5 mb-2.5">
+              ${SCHEDULE_PRESETS.map(preset => `
+                <button type="button" onclick="draftProtocol.schedule='${preset}'; renderProtocolEditorContent();" class="tactile-btn text-[11px] font-semibold px-2.5 py-1 rounded-full ${draftProtocol.schedule === preset ? "bg-sky-400/25 border border-sky-300/50 text-white" : "bg-white/5 text-slate-300"}">${preset}</button>
+              `).join("")}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 items-center">
+              <div>
+                <span class="text-[11px] text-slate-400 block mb-1">Custom / Cadence Label</span>
+                <input type="text" value="${escapeAttr(draftProtocol.schedule)}" oninput="draftProtocol.schedule=this.value" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-1.5 text-xs text-white outline-none" />
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-400 block mb-1">Target Time</span>
+                <input type="time" value="${escapeAttr(draftProtocol.timeOfDay)}" oninput="draftProtocol.timeOfDay=this.value||'08:00'" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-1.5 text-xs mono text-white outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-well p-3">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-indigo-300 block mb-1">3. Link Reconstituted Vial & Needle-Side Draw</label>
+            <select onchange="draftProtocol.vialId=this.value; renderProtocolEditorContent();" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-xs text-white outline-none mb-2">
+              <option value="">Reference Concentration (${c.defaultVialMg} mg / 2 mL)</option>
+              ${availableVials.map(v => `
+                <option value="${v.id}" ${v.id === draftProtocol.vialId ? "selected" : ""}>${escapeHtml(v.label || c.abbr)} · ${v.totalMg} mg in ${v.vialCapacityMl || 3} mL vial (${v.remainingMg} mg left)</option>
+              `).join("")}
+            </select>
+
+            <div id="protocolSchematicWrap">
+              ${renderDeliverySchematic(draftProtocol.dose, draftProtocol.units, linkedVial)}
+            </div>
+          </div>
+
+          <label class="flex items-center justify-between glass-well px-3.5 py-2.5 text-xs font-semibold cursor-pointer">
+            <span>Include in Today's Active Dose Queue</span>
+            <input type="checkbox" ${draftProtocol.active ? "checked" : ""} onchange="draftProtocol.active=this.checked" class="accent-sky-400 w-4 h-4" />
+          </label>
+        </div>
+
+        <div class="flex gap-2 mt-4">
+          ${isEditing ? `<button type="button" onclick="deleteProtocolFromModal('${draftProtocol.id}')" class="tactile-btn px-3.5 py-2.5 rounded-xl bg-rose-500/20 border border-rose-400/45 text-rose-200 text-xs font-bold">Delete</button>` : ""}
+          <button type="button" onclick="draftProtocol=null; closeSheet();" class="tactile-btn flex-1 py-2.5 rounded-xl glass-well text-xs font-semibold">Cancel</button>
+          <button type="button" onclick="saveProtocolFromModal()" class="tactile-btn flex-1 py-2.5 rounded-xl bg-sky-400/25 border border-sky-300/50 text-sky-100 text-xs font-bold">${isEditing ? "Save Changes" : "Add Protocol"}</button>
+        </div>
+      `);
+    }
+
+    function updateProtocolPreviewOnly() {
+      const wrap = document.getElementById("protocolSchematicWrap");
+      if (!wrap || !draftProtocol) return;
+      const linkedVial = state.vials.find(v => v.id === draftProtocol.vialId) || null;
+      wrap.innerHTML = renderDeliverySchematic(draftProtocol.dose, draftProtocol.units, linkedVial);
+    }
+
+    function saveProtocolFromModal() {
+      if (!draftProtocol) return;
+      const clean = {
+        id: draftProtocol.id || ("p_" + Date.now()),
+        compoundId: draftProtocol.compoundId,
+        dose: Math.max(0.01, Number(draftProtocol.dose) || 1),
+        units: (draftProtocol.units || "mg").trim(),
+        schedule: (draftProtocol.schedule || "Daily").trim(),
+        timeOfDay: draftProtocol.timeOfDay || "08:00",
+        active: !!draftProtocol.active,
+        vialId: draftProtocol.vialId || ""
+      };
+      if (draftProtocol.id) {
+        const idx = state.protocols.findIndex(p => p.id === draftProtocol.id);
+        if (idx >= 0) state.protocols[idx] = clean;
+      } else {
+        state.protocols.push(clean);
+      }
+      draftProtocol = null;
+      saveState();
+      closeSheet();
+      render();
+    }
+
+    function deleteProtocolFromModal(id) {
+      state.protocols = state.protocols.filter(p => p.id !== id);
+      draftProtocol = null;
+      saveState();
+      closeSheet();
+      render();
+    }
+
+    let draftVial = null;
+
+    function openVialEditorSheet(vialId) {
+      if (vialId) {
+        const existing = state.vials.find(v => v.id === vialId);
+        if (existing) {
+          draftVial = {
+            ...existing,
+            vialCapacityMl: existing.vialCapacityMl || 3,
+            reconDateInput: dayKeyFromDate(new Date(existing.reconDate || Date.now()))
+          };
+        }
+      }
+      if (!draftVial) {
+        const firstComp = CATALOG.find(x => x.category !== "Diluent") || CATALOG[0];
+        const capMl = 3;
+        const mg = firstComp.defaultVialMg || 10;
+        draftVial = {
+          id: null,
+          compoundId: firstComp.id,
+          vialCapacityMl: capMl,
+          totalMg: mg,
+          remainingMg: mg,
+          bacMl: 2.0,
+          reconDate: new Date().toISOString(),
+          reconDateInput: todayKey(),
+          label: `${mg}mg / ${capMl}mL ${firstComp.abbr} Vial`
+        };
+      }
+      renderVialEditorContent();
+    }
+
+    function onVialCompoundChanged(newCompoundId) {
+      const c = getCompound(newCompoundId);
+      const mg = c.defaultVialMg || 10;
+      const capMl = draftVial.vialCapacityMl || 3;
+      draftVial.compoundId = c.id;
+      draftVial.totalMg = mg;
+      draftVial.remainingMg = mg;
+      draftVial.label = `${mg}mg / ${capMl}mL ${c.abbr} Vial`;
+      renderVialEditorContent();
+    }
+
+    function renderVialEditorContent() {
+      const c = getCompound(draftVial.compoundId);
+      const isEditing = !!draftVial.id;
+      const capMl = Number(draftVial.vialCapacityMl) || 3;
+      const { concMgPerMl, mcgPer10Units } = computeDrawInfo(c.defaultDose, c.units, draftVial.totalMg, draftVial.bacMl);
+      const overFill = Number(draftVial.bacMl) > capMl;
+
+      openSheet(`
+        <div class="flex items-center justify-between mb-1">
+          <h2 class="text-lg font-bold">${isEditing ? "Edit Vial & Reconstitution" : "Guided Vial Reconstitution"}</h2>
+          <span class="mono text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200">${capMl} mL Vial · ${draftVial.totalMg} mg</span>
+        </div>
+        <p class="text-xs text-slate-400 mb-3">Physical vial size is <strong>${capMl} mL</strong>. Choose lyophilized peptide strength, diluent volume, and remaining mass.</p>
+
+        <div class="space-y-3">
+          <div class="glass-well p-3">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-sky-300 block mb-1.5">1. Compound & Vial Size (mL + mg)</label>
+            <select onchange="onVialCompoundChanged(this.value)" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-xs text-white outline-none mb-2.5">
+              ${CATALOG.map(item => `<option value="${item.id}" ${item.id === c.id ? "selected" : ""}>${item.name} (${item.abbr})</option>`).join("")}
+            </select>
+
+            <div class="grid grid-cols-2 gap-2 mb-2">
+              <div>
+                <span class="text-[11px] text-slate-400 block mb-1">Physical Vial Capacity (mL)</span>
+                <select onchange="draftVial.vialCapacityMl=Number(this.value)||3; renderVialEditorContent();" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-xs mono text-white outline-none">
+                  <option value="2" ${capMl === 2 ? "selected" : ""}>2 mL Vial</option>
+                  <option value="3" ${capMl === 3 ? "selected" : ""}>3 mL Standard Vial</option>
+                  <option value="5" ${capMl === 5 ? "selected" : ""}>5 mL Vial</option>
+                  <option value="10" ${capMl === 10 ? "selected" : ""}>10 mL Vial</option>
+                </select>
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-400 block mb-1">Peptide Strength (mg)</span>
+                <input type="number" step="any" value="${draftVial.totalMg}" oninput="draftVial.totalMg=parseFloat(this.value)||0; if(!draftVial.id) draftVial.remainingMg=draftVial.totalMg; updateVialMathReadout();" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-xs mono text-white outline-none" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${VIAL_SIZE_PRESETS.map(mgVal => `
+                <button type="button" onclick="draftVial.totalMg=${mgVal}; if(!draftVial.id) draftVial.remainingMg=${mgVal}; renderVialEditorContent();" class="tactile-btn mono text-[10px] font-bold px-2 py-1 rounded-lg ${Number(draftVial.totalMg) === mgVal ? "bg-sky-400/25 border border-sky-300/50 text-white" : "bg-white/5 text-slate-300"}">${mgVal}mg</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="glass-well p-3">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 block mb-1.5">2. Diluent / BAC Water (mL) & Date</label>
+            <div class="grid grid-cols-2 gap-2 mb-2">
+              <div>
+                <span class="text-[11px] text-slate-400 block mb-1">BAC / Diluent Added (mL)</span>
+                <input type="number" step="0.1" value="${draftVial.bacMl}" oninput="draftVial.bacMl=parseFloat(this.value)||0; updateVialMathReadout();" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-xs mono text-white outline-none" />
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-400 block mb-1">Reconstituted Date</span>
+                <input type="date" value="${escapeAttr(draftVial.reconDateInput)}" oninput="draftVial.reconDateInput=this.value" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-xs mono text-white outline-none" />
+              </div>
+            </div>
+
+            <div class="flex gap-1.5 mb-2">
+              ${DILUENT_PRESETS.map(mlVal => `
+                <button type="button" onclick="draftVial.bacMl=${mlVal}; renderVialEditorContent();" class="tactile-btn flex-1 mono text-[11px] font-bold py-1 rounded-lg ${Number(draftVial.bacMl) === mlVal ? "bg-emerald-400/25 border border-emerald-300/50 text-white" : "bg-white/5 text-slate-300"}">${mlVal.toFixed(1)} mL</button>
+              `).join("")}
+            </div>
+
+            ${overFill ? `<p class="text-[11px] text-amber-300 mb-1.5">Note: ${draftVial.bacMl} mL exceeds the ${capMl} mL physical vial capacity.</p>` : ""}
+
+            <div id="vialMathReadout" class="rounded-xl bg-black/35 border border-white/10 px-3 py-2 text-[11px] mono text-sky-200 flex items-center justify-between tabular-nums">
+              <span>Conc: ${concMgPerMl.toFixed(2)} mg/mL</span>
+              <span>10u = ${Math.round(mcgPer10Units)} mcg</span>
+            </div>
+          </div>
+
+          <div class="glass-well p-3">
+            <label class="text-[11px] font-bold uppercase tracking-wider text-amber-300 block mb-1.5">3. Label & Remaining Peptide (mg)</label>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <span class="text-[11px] text-slate-400 block mb-1">Vial Label</span>
+                <input type="text" value="${escapeAttr(draftVial.label || "")}" oninput="draftVial.label=this.value" placeholder="e.g. Vial 1" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-xs text-white outline-none" />
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-400 block mb-1">Remaining (mg)</span>
+                <input type="number" step="any" value="${draftVial.remainingMg}" oninput="draftVial.remainingMg=parseFloat(this.value)||0" class="w-full rounded-xl bg-slate-900/90 border border-white/15 px-3 py-2 text-xs mono text-white outline-none" />
+              </div>
+            </div>
+            ${isEditing ? `
+              <button type="button" onclick="draftVial.remainingMg=draftVial.totalMg; renderVialEditorContent();" class="tactile-btn mt-2 text-[11px] font-semibold text-emerald-300 underline">Refill Remaining to Full (${draftVial.totalMg} mg)</button>
+            ` : ""}
+          </div>
+        </div>
+
+        <div class="flex gap-2 mt-4">
+          ${isEditing ? `<button type="button" onclick="deleteVialFromModal('${draftVial.id}')" class="tactile-btn px-3.5 py-2.5 rounded-xl bg-rose-500/20 border border-rose-400/45 text-rose-200 text-xs font-bold">Delete</button>` : ""}
+          <button type="button" onclick="draftVial=null; closeSheet();" class="tactile-btn flex-1 py-2.5 rounded-xl glass-well text-xs font-semibold">Cancel</button>
+          <button type="button" onclick="saveVialFromModal()" class="tactile-btn flex-1 py-2.5 rounded-xl bg-emerald-400/25 border border-emerald-300/50 text-emerald-100 text-xs font-bold">${isEditing ? "Save Vial" : "Save Vial"}</button>
+        </div>
+      `);
+    }
+
+    function updateVialMathReadout() {
+      const box = document.getElementById("vialMathReadout");
+      if (!box || !draftVial) return;
+      const c = getCompound(draftVial.compoundId);
+      const { concMgPerMl, mcgPer10Units } = computeDrawInfo(c.defaultDose, c.units, draftVial.totalMg, draftVial.bacMl);
+      box.innerHTML = `<span>Conc: ${concMgPerMl.toFixed(2)} mg/mL</span><span>10u = ${Math.round(mcgPer10Units)} mcg</span>`;
+    }
+
+    function saveVialFromModal() {
+      if (!draftVial) return;
+      const c = getCompound(draftVial.compoundId);
+      const capMl = Math.max(1, Number(draftVial.vialCapacityMl) || 3);
+      const totalMg = Math.max(0.01, Number(draftVial.totalMg) || 10);
+      const bacMl = Math.max(0.1, Number(draftVial.bacMl) || 2);
+      const remainingMg = Math.max(0, Math.min(totalMg, Number(draftVial.remainingMg) || 0));
+      const reconIso = draftVial.reconDateInput
+        ? new Date(`${draftVial.reconDateInput}T12:00:00`).toISOString()
+        : (draftVial.reconDate || new Date().toISOString());
+
+      const clean = {
+        id: draftVial.id || ("v_" + Date.now()),
+        compoundId: draftVial.compoundId,
+        vialCapacityMl: capMl,
+        totalMg,
+        remainingMg,
+        bacMl,
+        reconDate: reconIso,
+        label: (draftVial.label || "").trim() || `${totalMg}mg / ${capMl}mL ${c.abbr} Vial`
+      };
+
+      if (draftVial.id) {
+        const idx = state.vials.findIndex(v => v.id === draftVial.id);
+        if (idx >= 0) state.vials[idx] = clean;
+      } else {
+        state.vials.push(clean);
+      }
+      draftVial = null;
+      saveState();
+      closeSheet();
+      render();
+    }
+
+    function deleteVialFromModal(id) {
+      state.vials = state.vials.filter(v => v.id !== id);
+      state.protocols.forEach(p => { if (p.vialId === id) p.vialId = ""; });
+      draftVial = null;
+      saveState();
+      closeSheet();
+      render();
     }
 
     function openResetEverythingSheet() {
@@ -1752,7 +2155,7 @@
       openSheet(`
         <div class="flex flex-col items-center text-center mb-4">
           <div class="p-3 rounded-3xl bg-white/5 border border-white/15 mb-2.5 shadow-lg">
-            ${renderSquatVialSVG(c, 96)}
+            ${renderSquatVialSVG(c, 96, 3)}
           </div>
           <div class="flex items-center justify-center gap-1.5 flex-wrap">
             <span class="mono text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200">${c.abbr}</span>
@@ -1792,79 +2195,20 @@
 
     function quickAddCompoundToStack(compoundId) {
       const c = getCompound(compoundId);
-      state.protocols.push({ id: "p_" + Date.now(), compoundId: c.id, dose: c.defaultDose, units: c.units, schedule: "Daily", timeOfDay: "08:00", active: true });
-      saveState();
-      closeSheet();
-      activeTab = "stack";
-      render();
-    }
-
-    function openAddProtocolSheet() {
-      openSheet(`
-        <h2 class="text-lg font-bold mb-3">Add Protocol</h2>
-        <div class="space-y-2.5">
-          <select id="np_comp" class="w-full glass-well px-3 py-2.5 text-xs text-white bg-slate-900 outline-none">
-            ${CATALOG.map(c => `<option value="${c.id}">${c.name} (${c.abbr})</option>`).join("")}
-          </select>
-          <div class="grid grid-cols-2 gap-2">
-            <input id="np_dose" type="number" step="any" value="2" placeholder="Dose" class="glass-well px-3 py-2 text-xs text-white outline-none" />
-            <input id="np_units" type="text" value="mg" placeholder="Units (mg/mcg/IU)" class="glass-well px-3 py-2 text-xs text-white outline-none" />
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <input id="np_sched" type="text" value="Daily" placeholder="Schedule" class="glass-well px-3 py-2 text-xs text-white outline-none" />
-            <input id="np_time" type="time" value="08:00" class="glass-well px-3 py-2 text-xs text-white outline-none" />
-          </div>
-          <button onclick="submitNewProtocol()" class="tactile-btn w-full py-2.5 rounded-xl bg-sky-400/25 border border-sky-300/50 text-sky-100 text-xs font-bold mt-1">Save Protocol</button>
-        </div>
-      `);
-    }
-
-    function submitNewProtocol() {
+      const matchingVial = state.vials.find(v => v.compoundId === c.id);
       state.protocols.push({
         id: "p_" + Date.now(),
-        compoundId: document.getElementById("np_comp").value,
-        dose: parseFloat(document.getElementById("np_dose").value) || 1,
-        units: document.getElementById("np_units").value.trim() || "mg",
-        schedule: document.getElementById("np_sched").value.trim() || "Daily",
-        timeOfDay: document.getElementById("np_time").value || "08:00",
-        active: true
+        compoundId: c.id,
+        dose: c.defaultDose,
+        units: c.units,
+        schedule: "Daily",
+        timeOfDay: "08:00",
+        active: true,
+        vialId: matchingVial ? matchingVial.id : ""
       });
       saveState();
       closeSheet();
-      render();
-    }
-
-    function deleteProtocol(id) {
-      state.protocols = state.protocols.filter(p => p.id !== id);
-      saveState();
-      render();
-    }
-
-    function openAddVialSheet() {
-      openSheet(`
-        <h2 class="text-lg font-bold mb-3">Reconstitute Vial</h2>
-        <div class="space-y-2.5">
-          <select id="nv_comp" class="w-full glass-well px-3 py-2.5 text-xs text-white bg-slate-900 outline-none">
-            ${CATALOG.map(c => `<option value="${c.id}">${c.name} (${c.abbr})</option>`).join("")}
-          </select>
-          <div class="grid grid-cols-2 gap-2">
-            <input id="nv_mg" type="number" step="any" value="10" placeholder="Total mg" class="glass-well px-3 py-2 text-xs text-white outline-none" />
-            <input id="nv_bac" type="number" step="any" value="2" placeholder="BAC Water (mL)" class="glass-well px-3 py-2 text-xs text-white outline-none" />
-          </div>
-          <input id="nv_lbl" type="text" placeholder="Vial Label (e.g. Vial 1)" class="w-full glass-well px-3 py-2 text-xs text-white outline-none" />
-          <button onclick="submitNewVial()" class="tactile-btn w-full py-2.5 rounded-xl bg-emerald-400/25 border border-emerald-300/50 text-emerald-100 text-xs font-bold">Add Vial</button>
-        </div>
-      `);
-    }
-
-    function submitNewVial() {
-      const compoundId = document.getElementById("nv_comp").value;
-      const totalMg = parseFloat(document.getElementById("nv_mg").value) || 10;
-      const bacMl = parseFloat(document.getElementById("nv_bac").value) || 2;
-      const label = document.getElementById("nv_lbl").value.trim() || "Vial";
-      state.vials.push({ id: "v_" + Date.now(), compoundId, totalMg, remainingMg: totalMg, bacMl, reconDate: new Date().toISOString(), label });
-      saveState();
-      closeSheet();
+      activeTab = "stack";
       render();
     }
 
@@ -1979,7 +2323,7 @@
     function escapeAttr(str) { return escapeHtml(str); }
 
     // =========================================================================
-    // 9. FLOATING DOCK & RENDER LOOP
+    // 9. PERSISTENT FLOATING DOCK & RENDER LOOP
     // =========================================================================
     const DOCK_ICONS = {
       today: `
